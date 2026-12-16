@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chem Gacha</title>
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#0b0f0d;--ink:#e6efe9;--mute:#8fa297;--line:#26322b;--accent:#3ecf8e;--ai:#06130c;--gold:#ffd24a;
+--c0:#8fa297;--c1:#4cd07a;--c2:#5b9bff;--c3:#b57bff;--c4:#ffb02e;--c5:#ff3b3b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:940px;margin:0 auto;padding:18px 14px 48px}
+h1{font-size:1.5rem;margin:0}h2{font-size:1rem;margin:18px 0 8px}
+.sub,.note{color:var(--mute);font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+button,select,input,textarea{font:inherit;border-radius:10px;padding:8px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{background:var(--accent);color:var(--ai);font-weight:600;border:0;cursor:pointer}
+button.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}button.on{outline:2px solid var(--accent)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.tabs{display:flex;gap:6px;margin:14px 0;flex-wrap:wrap}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.meter{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:10px 0}
+.fl{aspect-ratio:1;border:1px solid var(--line);border-radius:7px;display:grid;place-items:center;opacity:.25}.fl.on{opacity:1;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px;align-items:start}
+.cw{display:flex;flex-direction:column;gap:4px;min-width:0}
+.slot{min-height:24px;font-size:.74rem;font-weight:700}
+.slot .nw{display:inline-block;background:var(--gold);color:#000;border-radius:6px;padding:2px 7px}
+.chem{border:1px solid var(--line);border-left:4px solid var(--rc);border-radius:12px;padding:10px 12px;background:var(--card);min-width:0}
+.chem .tag{display:flex;justify-content:space-between;font-size:.68rem;font-weight:700;color:var(--rc);text-transform:uppercase;letter-spacing:.04em}
+.chem .tag .n{color:var(--ink)}
+.chem .fm{display:block;font-size:1.25rem;font-weight:700;line-height:1.2;overflow-wrap:anywhere;margin-top:2px}
+.chem .nmz{display:block;font-size:.85rem;overflow-wrap:anywhere}.chem .stl{display:block;font-size:.78rem;color:var(--mute);margin-top:2px}
+.rb{background:linear-gradient(90deg,#ff5f6d,#ffc371,#47e891,#4facfe,#c471ed);-webkit-background-clip:text;background-clip:text;color:transparent!important;font-weight:700}
+.chem.sp{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(120deg,#ff5f6d,#ffc371,#47e891,#4facfe,#c471ed,#ff5f6d) border-box;background-size:auto,300% 100%;animation:ch 4s linear infinite}
+.chem.lock{opacity:.4}
+.r0{--rc:var(--c0)}.r1{--rc:var(--c1)}.r2{--rc:var(--c2)}.r3{--rc:var(--c3)}.r4{--rc:var(--c4)}.r5{--rc:var(--c5)}
+table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;font-size:.9rem}
+.pt{overflow-x:auto}.ptg{display:grid;grid-template-columns:repeat(18,minmax(34px,1fr));gap:3px;min-width:640px}
+.el{aspect-ratio:1;border:1px solid var(--line);border-radius:6px;padding:1px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.72rem;line-height:1.1;background:var(--card);color:var(--ink);font-weight:400}
+.el b{font-size:.85rem}.el.d{opacity:.25}.el.have{background:var(--rc);color:#000;border:0}.el.sel{outline:2px solid #fff}.el.open{border:1px solid #5a626b;background:#14181b}
+.cb{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:400;padding:6px 10px;border-radius:10px;opacity:.55}
+.cb small{color:var(--mute)}.cb.have{opacity:1;border-left:4px solid var(--rc)}.cb.sel{outline:2px solid #fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.stats>div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stats b{display:block;font-size:1.05rem;overflow-wrap:anywhere}
+.bgs{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}.bd{border:1px solid var(--line);border-radius:10px;padding:8px 10px;opacity:.4}.bd.got{opacity:1;border-color:var(--gold)}
+.bd span{display:block}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.cols{grid-template-columns:1fr}}
+.pk .it{margin:6px 0}.pk .it .chem,.pk .it .cw{flex:1}
+#ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.95);overflow:auto;padding:max(16px,env(safe-area-inset-top,0px)) 14px 24px}
+#ov .wrap{max-width:820px;margin:0 auto}
+.stage{position:relative;height:200px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin:10px 0;overflow:hidden}
+.stage .f{position:absolute;left:50%;bottom:10px;font-size:3rem;transform:translateX(-50%)}
+.stage s{position:absolute;text-decoration:none;opacity:0;font-size:1.3rem;left:calc(30% + var(--i)*3%);animation-delay:calc(var(--i)*.1s);animation-duration:1.4s;animation-fill-mode:forwards}
+.a-dist s{bottom:40px;animation-name:rise}.a-dry s{top:calc(20% + var(--i)*4%);animation-name:pop;animation-duration:.5s;animation-iteration-count:3}
+.a-titr s{top:-10px;animation-name:drip;animation-duration:.7s;animation-iteration-count:2}
+.a-reflux s{left:50%;top:50%;animation-name:orb;animation-duration:1.6s;--a:calc(var(--i)*26deg)}
+.pp{animation:pp .35s cubic-bezier(.2,1.6,.4,1)}.big{animation-duration:.8s}.big .chem{box-shadow:0 0 30px 6px var(--rc)}
+.ph .chem{display:grid;place-items:center;height:80px;font-size:1.6rem;animation:pu .5s infinite alternate}
+#toasts{position:fixed;left:0;right:0;bottom:16px;z-index:100;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.toast{background:var(--gold);color:#000;font-weight:700;border-radius:10px;padding:8px 14px}
+@keyframes ch{from{background-position:0 0,0% 0}to{background-position:0 0,300% 0}}
+@keyframes pp{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes pu{from{box-shadow:0 0 4px var(--gold);transform:scale(.97)}to{box-shadow:0 0 26px 4px var(--gold);transform:scale(1.05)}}
+@keyframes rise{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-150px) scale(1.6)}}
+@keyframes pop{0%{opacity:0;transform:scale(0)}60%{opacity:1;transform:scale(1.5)}100%{opacity:1;transform:scale(1)}}
+@keyframes drip{0%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(150px)}}
+@keyframes orb{0%{opacity:1;transform:rotate(var(--a)) translateX(60px)}100%{opacity:1;transform:rotate(calc(var(--a) + 360deg)) translateX(60px)}}
+
+#top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:39}
+#top .tabs{margin:0;flex:1}#top .lv{min-width:120px}.logo{font-size:1.1rem;white-space:nowrap}
+.pfp{border-radius:50%;width:38px;height:38px;padding:0;font-size:1.1rem}
+.stt{color:var(--gold);font-weight:700}
+.cb{position:relative;padding-right:34px}.cb b{font-size:1rem}
+.cr{position:absolute;top:3px;right:6px;font-size:.7rem;color:var(--mute);white-space:nowrap}
+.el{position:relative}.el small{font-size:.6rem;opacity:.8}.el .cr{top:1px;right:2px;font-size:.5rem}
+.el.have{background:var(--card);border:2px solid var(--rc);color:var(--ink)}
+.grid.res{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.res .chem{padding:8px}.res .fm{font-size:1rem}.res .nmz{font-size:.75rem}.res .stl{font-size:.7rem}.res .slot .nw{overflow-wrap:anywhere;display:inline-block}
+@media(max-width:560px){.res .fm{font-size:.8rem}.res .nmz{font-size:.62rem}.res .stl,.res .chem .tag{font-size:.55rem}}
+.bigbar{position:relative;height:28px;background:var(--line);border-radius:10px;overflow:hidden}.bigbar i{position:absolute;inset:0 auto 0 0;background:var(--accent)}
+.bigbar span{position:relative;display:block;text-align:center;line-height:28px;font-weight:700;color:#fff;text-shadow:0 0 4px #000}
+.bd{display:block;text-align:left;background:var(--card);color:var(--ink);font-weight:400;border:1px solid var(--line);opacity:.5;border-radius:10px;padding:8px 10px}.bd.got{opacity:1;border-color:var(--gold)}
+#bov{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(0,0,0,.74);padding:14px;animation:fd .2s}
+@keyframes fd{from{opacity:0}to{opacity:1}}
+.modal{position:relative;width:100%;max-width:380px;max-height:92vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 18px 18px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.btn.close,.close{z-index:3;position:absolute;top:10px;right:10px;width:32px;height:32px;padding:0;border-radius:50%;background:transparent;color:var(--mute);border:1px solid var(--line);font-size:.85rem;font-weight:400;line-height:1}
+.badge-detail{text-align:center}
+.badge-stage{position:relative;display:grid;place-items:center;margin:2px auto 8px;width:100%}
+.badge-stage::before{pointer-events:none;content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,var(--bc) 0,transparent 68%);opacity:.3}
+.badge-ico{position:relative;display:block;line-height:0;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6));animation:pp .45s cubic-bezier(.2,1.6,.4,1)}
+.badge-svg.locked{filter:grayscale(1) brightness(.55);opacity:.85}
+.badge-detail h2{font-size:1.45rem;margin:4px 0 2px}
+.badge-detail p{margin:4px 0}
+.muted{color:var(--mute)}.small{font-size:.85rem}
+.badge-path{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.badge-step{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;color:var(--ink);border:1px solid transparent;padding:6px 4px;font-size:.72rem;font-weight:600;min-width:52px;border-radius:12px;line-height:0}
+.badge-step span{line-height:1.2}
+.badge-step.current{border-color:var(--bc);background:rgba(255,255,255,.05)}
+.badge-step.locked .badge-svg{filter:grayscale(1) brightness(.55);opacity:.75}
+.badge-step.locked span{color:var(--mute)}
+#auth{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;padding:16px}
+#auth .card{width:100%;max-width:340px;margin:0}
+#auth input{width:100%;margin-top:8px}
+.badge-ico.still{animation:none}
+.chem.sp.aq{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(120deg,#9fe0ff,#eafaff,#7fd0ff,#eafaff,#9fe0ff) border-box;background-size:auto,300% 100%}
+.aqt{color:#8fdcff!important;font-weight:700}
+#det:not(:empty){position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px));max-height:42vh;overflow:auto}
+#t-dex{padding-bottom:260px}
+.bd.bb{opacity:1;display:flex;align-items:center;gap:10px}.bd.bb>span:last-child{display:flex;flex-direction:column}
+.gtiles{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:14px}.gt{padding:6px 0;opacity:.45}.gt.got{opacity:1;border-color:var(--gold)}
+.cbx{display:block;width:100%;padding:0;background:none;border:0;text-align:left;color:inherit;font-weight:400}
+.gtiles.p9{grid-template-columns:repeat(5,1fr)}
+.chem.sp.gold{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(120deg,#ffd24a,#fff2b0,#e0a400,#fff2b0,#ffd24a) border-box;background-size:auto,300% 100%}.gtx{color:var(--gold)!important;font-weight:700}
+#side:not(:empty){position:fixed;right:0;top:calc(env(safe-area-inset-top,0px) + 72px);bottom:0;width:min(320px,92vw);z-index:36;background:var(--card);border-left:1px solid var(--line);padding:16px 14px;overflow:auto}
+#side .tg{color:var(--rc);font-weight:700;text-transform:uppercase;font-size:.8rem}#side .fbig{font-size:2rem;font-weight:700;line-height:1.1;overflow-wrap:anywhere}#side h2{margin:14px 0 4px}
+
+
+@media(min-width:700px){#det.sidepad>.close{right:354px!important}}
+@media(max-width:699px){#det.sidepad>.close{display:none}}
+.r7{--rc:#4b5058}.r6{--rc:#cfd3e0}.el.na{border:1px solid #5a626b;background:#14181b} /* N/A tiles look exactly like undiscovered ones */
+/* selection = pulsing white overlay (does not touch the aura border) */
+.chem.selg,.cbx.sel .chem{outline:2px solid #fff;outline-offset:-2px}
+.chem.selg::after,.cbx.sel .chem::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:#fff;opacity:.1;animation:wp 1.5s ease-in-out infinite}
+@keyframes wp{50%{opacity:.34}}
+/* Atomic (black) and radioactive (green) shine = an overlay BEHIND the text and ABOVE the card colour, so auras/borders stay visible */
+.chem{isolation:isolate}
+.chem.r6::before,.chem.rad::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background-size:260% 100%;animation:atom 3.4s linear infinite}
+.chem.r6::before{background-image:linear-gradient(115deg,#020203 0%,#0a0a0f 36%,#4a4a5e 50%,#0a0a0f 64%,#020203 100%)}
+.chem.rad::before{background-image:linear-gradient(115deg,#010a02 0%,#072a0e 36%,#35b04a 50%,#072a0e 64%,#010a02 100%)}
+/* aura 4 = animated lime border (the old selection look) */
+.chem.sp.lime{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(120deg,#a6ff2e,#f4ffe0,#7dff00,#eaffc2,#a6ff2e) border-box;background-size:auto,300% 100%;animation:lime 2.4s linear infinite}.lmt{color:#a6ff2e!important;font-weight:700}
+@keyframes lime{to{background-position:0 0,-300% 0}}.el.have.sel{outline:2px solid #fff!important}.el.sel:not(.have){outline:2px solid #6b7280}.cbx.selg0 .chem{outline:2px solid #6b7280}.ydone{color:#ffd24a!important}
+#q.qon{border-color:#a6ff2e!important;box-shadow:0 0 0 2px #a6ff2e55}#side{z-index:9999!important}#ov{background:var(--bg)!important}body.ovo{overflow:hidden}
+.grid .chem{height:var(--ch,186px);box-sizing:border-box;overflow:hidden}
+.chem .fm,.chem .nmz{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chem .fm.sm{font-size:1.15rem!important}.chem .fm.xs{font-size:.95rem!important}.chem .nmz.sm{font-size:.82em!important}.chem .nmz.xs{font-size:.7em!important}
+.adm-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+
+/* image box on every card (between the formula and the name), black until a picture loads */
+.ib{position:relative;height:var(--ih,72px);margin:4px 0;border-radius:8px;background:#000;border:1px solid var(--line);overflow:hidden}
+.ib.ok{background:#fff;border-color:transparent}
+.ib img{display:block;width:100%;height:100%;object-fit:contain}
+@media(max-width:560px){.grid .chem{--ch:170px}.ib{--ih:56px}}
+/* big picture in the info panel (click to open full screen) */
+.pic{position:relative;width:100%;aspect-ratio:1;margin:10px 0 4px;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.pic.ok{background:#fff;border-color:transparent;cursor:zoom-in}
+.pic img{display:block;width:100%;height:100%;object-fit:contain}
+#zoom{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:rgba(0,0,0,.97);cursor:zoom-out;padding:16px}
+#zoom img{max-width:96vw;max-height:84vh;object-fit:contain;border-radius:12px}
+#zoom .cap{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--mute);font-size:.9rem;pointer-events:none}
+.chem.selgrey,.selgrey>.chem{outline:2px solid #6b7280;outline-offset:-2px}
+.pager{justify-content:center;margin-top:12px}.pager button.on{outline:2px solid var(--accent)}
+.chem{position:relative}
+.radb{position:absolute;right:7px;bottom:6px;font-size:.6rem;font-weight:700;line-height:1.3;color:#d8ffb0;padding:1px 8px;border-radius:999px;border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(120deg,#a6ff2e,#f4ffe0,#7dff00,#eaffc2,#a6ff2e) border-box;background-size:auto,300% 100%;animation:lime 2.4s linear infinite;white-space:nowrap}
+.chem.r6{box-shadow:0 0 14px #9aa0c044}.chem.r6.lock{box-shadow:none}@keyframes atom{0%{background-position:130% 0}100%{background-position:-130% 0}}
+@media(min-width:700px){#det.sidepad{padding-right:354px}} /* dock only uses the space left of the open side panel, so no card is half hidden */
+.grid.mini{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}
+.grid.mini .chem{--ch:146px;padding:6px 7px;font-size:.78rem}.mini .ib{height:36px!important;margin:3px 0}.mini .fm{font-size:.95rem}.mini .radb{position:static;display:block;width:max-content;margin:2px 0 0 auto;font-size:.5rem;padding:0 6px}
+.tcell .qty{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:3px;font-size:.75rem}.tcell .qty button{padding:0 9px;min-height:22px}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:900px){.tgrid{grid-template-columns:1fr}}
+.acct{position:relative;display:flex;align-items:center;gap:8px}#who{font-size:.85rem}
+#amenu{position:absolute;right:0;top:calc(100% + 8px);z-index:200;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:4px;min-width:150px}
+#amenu[hidden]{display:none}#amenu button{text-align:left}#amenu button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:700px){#who{display:none}}
+/* Legendary (gold) and Mythic (red) shine overlays - same idea as Atomic; radioactive (green) wins if a card is both */
+.chem.r4:not(.rad)::before,.chem.r5:not(.rad)::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background-size:260% 100%;animation:atom 3.6s linear infinite}
+.chem.r4:not(.rad)::before{background-image:linear-gradient(115deg,#120c02 0%,#2a1b04 36%,#8f6212 50%,#2a1b04 64%,#120c02 100%)}
+.chem.r5:not(.rad)::before{background-image:linear-gradient(115deg,#140303 0%,#340808 36%,#a82320 50%,#340808 64%,#140303 100%)}
+.chem.lock::before{display:none}
+/* badges: same height, golden aura when maxed */
+.bgs{grid-auto-rows:1fr}.bgs .bd{height:100%;box-sizing:border-box;min-height:64px}
+.bd.bb.max{border:2px solid #ffd24a;box-shadow:0 0 14px #ffd24a66,inset 0 0 14px #ffd24a22;background:linear-gradient(120deg,var(--card) 0%,#2d2406 50%,var(--card) 100%);background-size:260% 100%;animation:atom 4s linear infinite}
+body.sideopen:not(.ovo) #top{z-index:10000} /* header (and the account menu) stay above the right panel */
+</style>
+</head>
+<body>
+<header id="top">
+ <b class="logo">⚗️ Chem Gacha</b>
+ <nav class="tabs" id="tabs"></nav>
+ <div class="lv"><div class="row sp"><b id="lvl"></b><span class="sub" id="xpt"></span></div><div class="bar"><i id="xpb"></i></div></div>
+ <button class="alt" id="mu" style="padding:2px 8px">🔊</button><span id="adm"></span>
+ <div class="acct"><span class="sub" id="who"></span><button class="alt pfp" id="pfp" title="Account">?</button>
+  <div id="amenu" hidden><button class="alt" id="pro">Profile</button><button class="alt" disabled title="Coming soon">Settings</button><button class="alt" id="lo">Log out</button></div></div>
+</header>
+<main>
+<section id="t-open">
+ <div class="card" style="margin-top:12px">
+  <div class="row sp"><div><b id="count" style="font-size:1.4rem"></b> <span class="sub">/ 20 flasks</span><b id="ext" class="stt"></b></div><div class="sub" id="timer"></div></div>
+  <div class="meter" id="meter"></div>
+  <div class="row" id="packs"></div>
+  <div class="note" id="mdesc" style="margin-top:6px"></div>
+  <div class="row" style="margin-top:10px"><button id="o1">Run once</button><button class="alt" id="o10">Run ×10</button><button class="alt" id="oAll">Pull all</button></div>
+  <div class="note" id="status"></div>
+ </div>
+ <div class="card"><b>Your stats</b><div id="big" style="margin:8px 0"></div><div class="stats" id="stats"></div><div class="row" id="rc" style="margin-top:8px"></div></div>
+ <div class="card"><b>Badges</b><div id="badges"></div></div>
+</section>
+<section id="t-dex" hidden>
+ <div class="card row sp"><div><b id="pts"></b> <span class="sub">collection points</span></div><input id="q" type="search" placeholder="Search name, formula, rarity, state…" style="flex:1;min-width:140px"><div class="sub" id="prog"></div></div>
+ <div class="row" id="cts"></div><div id="cc" style="margin-top:10px"></div><div id="det"></div>
+</section>
+<section id="t-trade" hidden></section><section id="t-friends" hidden></section><section id="t-lb" hidden></section><section id="t-profile" hidden></section>
+</main>
+<div id="toasts"></div>
+<div id="side"></div>
+<script type="text/csv" id="chem-csv">
+Name,Formula,Album,Atomic Number,Group,Period,Block,Electron Configuration,Atomic Weight,Electronegativity,Abundance in Crust,Version,Standard State,State,Weight,Aura,Rarity,Obtaining,Tab,Description,Image,Melting Point,Boiling Point,Density,Specific Heat Capacity
+Helium,He,,2,18,1,s-block,1s2,4.0026,–,8.0 × 10⁻⁹,1,gas,gas,,0,Rare,cryo,Elements,,,–,4.22,0.0001785,5.193
+Neon,Ne,,10,18,2,p-block,[He] 2s2 2p6,20.18,–,5.0 × 10⁻⁹,1,gas,gas,,0,Rare,cryo,Elements,,,24.56,27.07,0.0009002,1.03
+Argon,Ar,,18,18,3,p-block,[Ne] 3s2 3p6,39.95,–,3.5 × 10⁻⁶,1,gas,gas,,0,Uncommon,cryo,Elements,,,83.8,87.3,0.001784,0.52
+Krypton,Kr,,36,18,4,p-block,[Ar] 3d10 4s2 4p6,83.798,3,–,1,gas,gas,,0,Epic,cryo,Elements,,,115.79,119.93,0.003749,0.248
+Xenon,Xe,,54,18,5,p-block,[Kr] 4d10 5s2 5p6,131.29,2.6,–,1,gas,gas,,0,Epic,cryo,Elements,,,161.4,165.03,0.005894,0.158
+Tritium,T₂,H,1,1,1,s-block,1s1,1.008,2.2,1.400 × 10⁻³,4,gas,gas,,4,Atomic,N/A,Elements,Hydrogen-3. Used in fusion reactors.,,,,,
+Deuterium,D₂,H,1,1,1,s-block,1s1,1.008,2.2,1.400 × 10⁻³,3,gas,gas,,4,Atomic,N/A,Elements,Hydrogen-2. Used in fusion reactors.,,,,,
+Hydrogen,H₂,H,1,1,1,s-block,1s1,1.008,2.2,1.400 × 10⁻³,1,gas,gas,,0,Uncommon,"cryo, electrolysis",Elements,,,14.01,20.28,8.988 × 10⁻⁵,14.304
+Hydrogen,H₂,H,1,1,1,s-block,1s1,1.008,2.2,1.400 × 10⁻³,2,gas,liquid,,3,Legendary,cryo,Elements,,,14.01,20.28,8.988 × 10⁻⁵,14.304
+Nitrogen,N₂,N,7,15,2,p-block,[He] 2s2 2p3,14.007,3.04,1.9 × 10⁻⁵,1,gas,gas,,0,Common,cryo,Elements,,,63.15,77.36,0.0012506,1.04
+Nitrogen,N₂,N,7,15,2,p-block,[He] 2s2 2p3,14.007,3.04,1.9 × 10⁻⁵,2,gas,liquid,,3,Epic,cryo,Elements,,,63.15,77.36,0.0012506,1.04
+Oxygen,O₂,O,8,16,2,p-block,[He] 2s2 2p4,15.999,3.44,4.6 × 10⁻¹,1,gas,gas,,0,Common,"cryo, electrolysis",Elements,,,54.36,90.2,0.001429,0.918
+Oxygen,O₂,O,8,16,2,p-block,[He] 2s2 2p4,15.999,3.44,4.6 × 10⁻¹,2,gas,liquid,,1,Epic,cryo,Elements,,,54.36,90.2,0.001429,0.918
+Oxygen,O₂,O,8,16,2,p-block,[He] 2s2 2p4,15.999,3.44,4.6 × 10⁻¹,3,gas,solid,,2,Legendary,cryo,Elements,,,54.36,90.2,0.001429,0.918
+Chlorine,Cl₂,Cl,17,17,3,p-block,[Ne] 3s2 3p5,35.45,3.16,1.5 × 10⁻⁴,1,gas,gas,,0,Rare,electrolysis,Elements,,,171.6,239.11,0.0032,0.479
+Bromine,Br₂,Br,35,17,4,p-block,[Ar] 3d10 4s2 4p5,79.904,2.96,2.4 × 10⁻⁶,1,liquid,liquid,,0,Rare,electrolysis,Elements,,,265.8,332,3.1028,0.474
+Bromine,Br₂,Br,35,17,4,p-block,[Ar] 3d10 4s2 4p5,79.904,2.96,2.4 × 10⁻⁶,2,liquid,gas,,2,Epic,electrolysis,Elements,,,265.8,332,3.1028,0.474
+Iodine,I₂,I,53,17,5,p-block,[Kr] 4d10 5s2 5p5,126.9,2.66,4.5 × 10⁻⁷,1,solid,solid,,0,Rare,electrolysis,Elements,,,386.85,457.4,4.933,0.214
+Iodine,I₂,I,53,17,5,p-block,[Kr] 4d10 5s2 5p5,126.9,2.66,4.5 × 10⁻⁷,2,solid,gas,,2,Epic,electrolysis,Elements,,,386.85,457.4,4.933,0.214
+Mercury,Hg,,80,12,6,d-block,[Xe] 4f14 5d10 6s2,200.59,2,8.5 × 10⁻⁸,1,liquid,liquid,,0,Rare,mines,Elements,,,234.43,629.88,13.534,0.14
+Gallium,Ga,,31,13,4,p-block,[Ar] 3d10 4s2 4p1,69.723,1.81,1.9 × 10⁻⁵,1,solid,solid,,0,Epic,mines,Elements,,,302.9146,2673,5.91,0.371
+Gallium,Ga,,31,13,4,p-block,[Ar] 3d10 4s2 4p1,69.723,1.81,1.9 × 10⁻⁵,2,solid,liquid,,3,Legendary,mines,Elements,,,302.9146,2673,5.91,0.371
+Sodium,Na,,11,1,3,s-block,[Ne] 3s1,22.99,0.93,2.4 × 10⁻²,1,solid,solid,,0,Rare,mines,Elements,,,370.87,1156,0.968,1.228
+Aluminium,Al,,13,13,3,p-block,[Ne] 3s2 3p1,26.982,1.61,8.2 × 10⁻²,1,solid,solid,,0,Common,mines,Elements,,,933.47,2792,2.7,0.897
+Sulfur,S₈,S,16,16,3,p-block,[Ne] 3s2 3p4,32.06,2.58,3.5 × 10⁻⁴,1,solid,solid,,0,Common,mines,Elements,,,388.36,717.87,2.07,0.71
+Diamond,C,,,,,,,,,,3,solid,solid,,3,Legendary,mines,Elements,,https://upload.wikimedia.org/wikipedia/commons/3/36/Diamond.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled,4270-4770,5100,3.5–3.53,0.5
+Carbon (Graphite),C,,6,14,2,p-block,[He] 2s2 2p2,12.011,2.55,2.0 × 10⁻⁴,1,solid,solid,,0,Common,mines,Elements,,,>4000,4300,2.267,0.709
+Iron,Fe,,26,8,4,d-block,[Ar] 3d6 4s2,55.845,1.83,5.6 × 10⁻²,1,solid,solid,,0,Common,mines,Elements,,,1811,3134,7.874,0.449
+Copper,Cu,,29,11,4,d-block,[Ar] 3d10 4s1,63.546,1.9,6.0 × 10⁻⁵,1,solid,solid,,0,Uncommon,mines,Elements,,,1357.77,2835,8.96,0.385
+Zinc,Zn,,30,12,4,d-block,[Ar] 3d10 4s2,65.38,1.65,7.0 × 10⁻⁵,1,solid,solid,,0,Uncommon,mines,Elements,,,692.88,1180,7.14,0.388
+Silver,Ag,,47,11,5,d-block,[Kr] 4d10 5s1,107.87,1.93,7.5 × 10⁻⁸,1,solid,solid,,0,Epic,mines,Elements,,,1234.93,2435,10.49,0.235
+Gold,Au,,79,11,6,d-block,[Xe] 4f14 5d10 6s1,196.97,2.54,4.0 × 10⁻⁹,1,solid,solid,,2,Epic,mines,Elements,,,1337.33,3129,19.3,0.129
+Water,H₂O,,,,,,,,,,1,liquid,liquid,,0,Common,"flask, electrolysis",Basics,,https://upload.wikimedia.org/wikipedia/commons/5/5e/Water_drop_001.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled,,,,
+Heavy water,D₂O,H₂O,,,,,,,,,4,liquid,liquid,,0,Atomic,N/A,Basics,Water made with deuterium instead of hydrogen.,,,,,
+Ice,H₂O,,,,,,,,,,2,liquid,solid,,0,Uncommon,"cryo, flask",Basics,,https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Ice_Block%2C_Canal_Park%2C_Duluth_%2832752478892%29.jpg/500px-Ice_Block%2C_Canal_Park%2C_Duluth_%2832752478892%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail,,,,
+Steam,H₂O,,,,,,,,,,3,liquid,gas,,0,Uncommon,flask,Basics,,,,,,
+Carbon dioxide,CO₂,,,,,,,,,,1,gas,gas,,0,Common,cryo,Basics,,,,194.69,1.562,
+Liquid CO₂,CO₂,,,,,,,,,,3,gas,liquid,,3,N/A,N/A,Basics,Only achieved in certain pressures.,,,,,
+Dry Ice,CO₂,,,,,,,,,,2,gas,solid,,2,Rare,cryo,Basics,,https://upload.wikimedia.org/wikipedia/commons/0/0f/Dry_Ice_1_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled,,,,
+Sodium chloride,NaCl,Chlorides,,,,,,,,,1,solid,solid,,0,Common,mines,Salts,,,,,,
+Sodium chloride,NaCl,Chlorides,,,,,,,,,2,solid,aqueous,,1,Uncommon,flask,Salts,,,,,,
+Potassium chloride,KCl,Chlorides,,,,,,,,,1,solid,solid,,0,Common,mines,Salts,,,,,,
+Calcium carbonate,CaCO₃,Carbonates,,,,,,,,,1,solid,solid,,0,Common,mines,Salts,,,,,,
+Sodium hydrogencarbonate,NaHCO₃,Carbonates,,,,,,,,,1,solid,solid,,0,Common,mines,Salts,,,,,,
+Copper(II) sulfate,CuSO₄,Sulfates,,,,,,,,,1,solid,solid,,0,Uncommon,mines,Salts,,,,,,
+Copper(II) sulfate,CuSO₄,Sulfates,,,,,,,,,2,solid,aqueous,,1,Uncommon,flask,Salts,,,,,,
+Potassium manganate(VII),KMnO₄,Manganates,,,,,,,,,1,solid,solid,,0,Uncommon,mines,Salts,,,,,,
+Potassium manganate(VII),KMnO₄,Manganates,,,,,,,,,2,solid,aqueous,,1,Rare,flask,Salts,,,,,,
+Silver nitrate,AgNO₃,Nitrates,,,,,,,,,1,solid,solid,,0,Rare,mines,Salts,,,,,,
+Silver nitrate,AgNO₃,Nitrates,,,,,,,,,2,solid,aqueous,,1,Rare,flask,Salts,,,,,,
+Hydrochloric acid,HCl,,,,,,,,,,2,aqueous,aqueous,,0,Common,flask,Acids & Bases,,,,,,
+Hydrogen Chloride,HCl,,,,,,,,,,1,aqueous,gas,,1,Rare,flask,Acids & Bases,,,,,,
+Phosphoric Acid,H₃PO₄,,,,,,,,,,1,aqueous,aqueous,,0,Uncommon,flask,Acids & Bases,,,315.5,373.15,1.6845,
+,,,,,,,,,,,,,,,,,,,,,,,,
+Sulfuric acid,H₂SO₄,,,,,,,,,,1,liquid,liquid,,0,Uncommon,flask,Acids & Bases,,,283.46,610,,
+Sulfuric acid,H₂SO₄,,,,,,,,,,2,liquid,aqueous,,1,Uncommon,flask,Acids & Bases,,,231,356,,
+Nitric acid,HNO₃,,,,,,,,,,2,liquid,liquid,,0,Uncommon,flask,Acids & Bases,,,,,,
+Nitric acid,HNO₃,,,,,,,,,,1,liquid,aqueous,,1,Uncommon,flask,Acids & Bases,,,,,,
+Sodium hydroxide,NaOH,,,,,,,,,,1,solid,solid,,0,Uncommon,mines,Acids & Bases,,https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/SodiumHydroxide.jpg/1920px-SodiumHydroxide.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail,596,1661,2.13,
+Sodium hydroxide,NaOH,,,,,,,,,,2,solid,aqueous,,0,Common,flask,Acids & Bases,,,,,,
+Potassium hydroxide,KOH,,,,,,,,,,1,solid,solid,,0,Uncommon,mines,Acids & Bases,,,,,,
+Ammonia,NH₃,,,,,,,,,,1,gas,gas,,0,Uncommon,flask,Acids & Bases,,,,,,
+Ammonia,NH₃,,,,,,,,,,2,gas,aqueous,,1,Uncommon,flask,Acids & Bases,,,,,,
+Methane,CH₄,Alkanes,,,,,,,,,1,gas,gas,,0,Common,oil,Organic Molecules,,,,,,
+Ethane,C₂H₆,Alkanes,,,,,,,,,1,gas,gas,,0,Common,oil,Organic Molecules,,,,,,
+Propane,C₃H₈,Alkanes,,,,,,,,,1,gas,gas,,0,Common,oil,Organic Molecules,,,,,,
+Butane,C₄H₁₀,Alkanes,,,,,,,,,1,gas,gas,,0,Common,oil,Organic Molecules,,,,,,
+Pentane,C₅H₁₂,Alkanes,,,,,,,,,1,liquid,liquid,,0,Common,oil,Organic Molecules,,,,,,
+Hexane,C₆H₁₄,Alkanes,,,,,,,,,1,liquid,liquid,,0,Common,oil,Organic Molecules,,,,,,
+Heptane,C₇H₁₆,Alkanes,,,,,,,,,1,liquid,liquid,,0,Common,oil,Organic Molecules,,,,,,
+Octane,C₈H₁₈,Alkanes,,,,,,,,,1,liquid,liquid,,0,Common,oil,Organic Molecules,,,,,,
+2-Methylpropane,C₄H₁₀,Alkanes,,,,,,,,,2,gas,gas,,0,Uncommon,oil,Organic Molecules,,,,,,
+"2,2-Dimethylpropane",C₅H₁₂,Alkanes,,,,,,,,,2,gas,gas,,0,Rare,oil,Organic Molecules,,,,,,
+"2,2,4-Trimethylpentane",C₈H₁₈,Alkanes,,,,,,,,,2,liquid,liquid,,0,Rare,oil,Organic Molecules,,,,,,
+Ethene,C₂H₄,Alkenes,,,,,,,,,1,gas,gas,,0,Common,oil,Organic Molecules,,,,,,
+Propene,C₃H₆,Alkenes,,,,,,,,,1,gas,gas,,0,Common,oil,Organic Molecules,,,,,,
+But-1-ene,C₄H₈,Alkenes,,,,,,,,,1,gas,gas,,0,Uncommon,oil,Organic Molecules,,,,,,
+But-2-ene,C₄H₈,Alkenes,,,,,,,,,2,gas,gas,,0,Uncommon,oil,Organic Molecules,,,,,,
+Cyclohexene,C₆H₁₀,Alkenes,,,,,,,,,1,liquid,liquid,,0,Uncommon,oil,Organic Molecules,,,,,,
+"Buta-1,3-diene",C₄H₆,Alkenes,,,,,,,,,1,gas,gas,,0,Rare,oil,Organic Molecules,,,,,,
+Ethyne,C₂H₂,Alkynes,,,,,,,,,1,gas,gas,,0,Uncommon,oil,Organic Molecules,,,,,,
+Propyne,C₃H₄,Alkynes,,,,,,,,,1,gas,gas,,0,Rare,oil,Organic Molecules,,,,,,
+Chloromethane,CH₃Cl,Haloalkanes,,,,,,,,,1,gas,gas,,0,Uncommon,oil,Organic Molecules,,,,,,
+Dichloromethane,CH₂Cl₂,Haloalkanes,,,,,,,,,1,liquid,liquid,,0,Uncommon,oil,Organic Molecules,,,,,,
+Trichloromethane,CHCl₃,Haloalkanes,,,,,,,,,1,liquid,liquid,,0,Uncommon,oil,Organic Molecules,,,,,,
+Bromoethane,C₂H₅Br,Haloalkanes,,,,,,,,,1,liquid,liquid,,0,Uncommon,oil,Organic Molecules,,,,,,
+2-Bromopropane,C₃H₇Br,Haloalkanes,,,,,,,,,1,liquid,liquid,,0,Rare,oil,Organic Molecules,,,,,,
+Methanol,CH₃OH,Alcohols,,,,,,,,,1,liquid,liquid,,0,Common,oil,Organic Molecules,,,,,,
+Ethanol,C₂H₅OH,Alcohols,,,,,,,,,1,liquid,liquid,,0,Common,oil,Organic Molecules,,,,,,
+Propan-1-ol,C₃H₇OH,Alcohols,,,,,,,,,1,liquid,liquid,,0,Uncommon,oil,Organic Molecules,,,,,,
+Propan-2-ol,C₃H₇OH,Alcohols,,,,,,,,,2,liquid,liquid,,0,Uncommon,oil,Organic Molecules,,,,,,
+Butan-1-ol,C₄H₉OH,Alcohols,,,,,,,,,1,liquid,liquid,,0,Uncommon,oil,Organic Molecules,,,,,,
+2-Methylpropan-2-ol,C₄H₉OH,Alcohols,,,,,,,,,2,liquid,liquid,,0,Rare,oil,Organic Molecules,,,,,,
+Cyclohexanol,C₆H₁₁OH,Alcohols,,,,,,,,,1,liquid,liquid,,0,Rare,oil,Organic Molecules,,,,,,
+"Ethane-1,2-diol",C₂H₆O₂,Alcohols,,,,,,,,,1,liquid,liquid,,0,Rare,oil,Organic Molecules,,,,,,
+"Propane-1,2,3-triol",C₃H₈O₃,Alcohols,,,,,,,,,1,liquid,liquid,,0,Rare,oil,Organic Molecules,,,,,,
+Methanal,HCHO,Aldehydes,,,,,,,,,1,gas,gas,,0,Uncommon,oil,Organic Molecules,,,,,,
+Ethanal,CH₃CHO,Aldehydes,,,,,,,,,1,liquid,liquid,,0,Uncommon,oil,Organic Molecules,,,,,,
+Propanal,C₂H₅CHO,Aldehydes,,,,,,,,,1,liquid,liquid,,0,Rare,oil,Organic Molecules,,,,,,
+Benzaldehyde,C₆H₅CHO,Aldehydes,,,,,,,,,1,liquid,liquid,,0,Rare,oil,Organic Molecules,,,,,,
+Propanone,(CH₃)₂CO,Ketones,,,,,,,,,1,liquid,liquid,,0,Common,oil,Organic Molecules,,,,,,
+Butanone,C₂H₅COCH₃,Ketones,,,,,,,,,1,liquid,liquid,,0,Uncommon,oil,Organic Molecules,,,,,,
+Cyclohexanone,C₆H₁₀O,Ketones,,,,,,,,,1,liquid,liquid,,0,Rare,oil,Organic Molecules,,,,,,
+Methanoic acid,HCOOH,Carboxylic acids,,,,,,,,,1,liquid,liquid,,0,Uncommon,oil,Organic Molecules,,,,,,
+Ethanoic acid,CH₃COOH,Carboxylic acids,,,,,,,,,1,liquid,liquid,,0,Common,oil,Organic Molecules,,,,,,
+Propanoic acid,C₂H₅COOH,Carboxylic acids,,,,,,,,,1,liquid,liquid,,0,Uncommon,oil,Organic Molecules,,,,,,
+Benzoic acid,C₆H₅COOH,Carboxylic acids,,,,,,,,,1,solid,solid,,0,Rare,oil,Organic Molecules,,,,,,
+Methyl ethanoate,CH₃COOCH₃,Esters,,,,,,,,,1,liquid,liquid,,0,Uncommon,oil,Organic Molecules,,,,,,
+Ethyl ethanoate,CH₃COOC₂H₅,Esters,,,,,,,,,1,liquid,liquid,,0,Uncommon,oil,Organic Molecules,,,,,,
+2-Acetyloxybenzoic acid,C₉H₈O₄,Esters,,,,,,,,,1,solid,solid,,0,Epic,oil,Organic Molecules,,,,,,
+Methanamine,CH₃NH₂,Amines and amides,,,,,,,,,1,gas,gas,,0,Uncommon,oil,Organic Molecules,,,,,,
+Ethanamine,C₂H₅NH₂,Amines and amides,,,,,,,,,1,gas,gas,,0,Uncommon,oil,Organic Molecules,,,,,,
+Phenylamine,C₆H₅NH₂,Amines and amides,,,,,,,,,1,liquid,liquid,,0,Rare,oil,Organic Molecules,,,,,,
+Ethanamide,CH₃CONH₂,Amines and amides,,,,,,,,,1,solid,solid,,0,Rare,oil,Organic Molecules,,,,,,
+Ethoxyethane,C₂H₅OC₂H₅,Ethers,,,,,,,,,1,liquid,liquid,,0,Uncommon,oil,Organic Molecules,,,,,,
+Oxolane,C₄H₈O,Ethers,,,,,,,,,1,liquid,liquid,,0,Rare,oil,Organic Molecules,,,,,,
+Benzene,C₆H₆,Arenes,,,,,,,,,1,liquid,liquid,,0,Uncommon,oil,Organic Molecules,,,,,,
+Methylbenzene,C₇H₈,Arenes,,,,,,,,,1,liquid,liquid,,0,Uncommon,oil,Organic Molecules,,,,,,
+Naphthalene,C₁₀H₈,Arenes,,,,,,,,,1,solid,solid,,0,Rare,oil,Organic Molecules,,,,,,
+Phenol,C₆H₅OH,Arenes,,,,,,,,,1,solid,solid,,0,Rare,oil,Organic Molecules,,,,,,
+Nitrobenzene,C₆H₅NO₂,Arenes,,,,,,,,,1,liquid,liquid,,0,Rare,oil,Organic Molecules,,,,,,
+Phenylethene,C₈H₈,Arenes,,,,,,,,,1,liquid,liquid,,0,Rare,oil,Organic Molecules,,,,,,
+Lithium,Li,,3,1,2,s-block,[He] 2s1,6.94,0.98,2.0 × 10⁻⁵,1,solid,solid,,,Rare,mines,Elements,,,453.69,1560,0.534,3.582
+Beryllium,Be,,4,2,2,s-block,[He] 2s2,9.0122,1.57,2.8 × 10⁻⁶,1,solid,solid,,0,Legendary,mines,Elements,,,1560,2742,1.85,1.825
+Boron,B,,5,13,2,p-block,[He] 2s2 2p1,10.81,2.04,1.0 × 10⁻⁵,1,solid,solid,,,Rare,mines,Elements,,,2349,4200,2.34,1.026
+Fluorine,F,,9,17,2,p-block,[He] 2s2 2p5,18.998,3.98,5.9 × 10⁻⁴,1,gas,gas,,0,Uncommon,"flask, mines",Elements,,,53.53,85.03,0.001696,0.824
+Magnesium,Mg,,12,2,3,s-block,[Ne] 3s2,24.305,1.31,2.3 × 10⁻²,1,solid,solid,,0,Common,mines,Elements,,,923,1363,1.738,1.023
+Silicon,Si,,14,14,3,p-block,[Ne] 3s2 3p2,28.085,1.9,2.8 × 10⁻¹,1,solid,solid,,0,Common,mines,Elements,,,1687,3538,2.329,0.705
+Phosphorus (Black),P,,15,15,3,p-block,[Ne] 3s2 3p3,30.974,2.19,1.1 × 10⁻³,1,solid,solid,,0,Uncommon,mines,Elements,,,317.3,550,1.823,0.769
+Potassium,K,,19,1,4,s-block,[Ar] 4s1,39.098,0.82,2.1 × 10⁻²,1,solid,solid,,0,Uncommon,mines,Elements,Most commonly found as potash,,336.53,1032,0.89,0.757
+Calcium,Ca,,20,2,4,s-block,[Ar] 4s2,40.078,1,4.2 × 10⁻²,1,solid,solid,,0,Common,mines,Elements,Most commonly found as limestone,,1115,1757,1.55,0.647
+Scandium,Sc,,21,3,4,d-block,[Ar] 3d1 4s2,44.956,1.36,2.2 × 10⁻⁵,1,solid,solid,,0,Legendary,mines,Elements,,,1814,3109,2.985,0.568
+Titanium,Ti,,22,4,4,d-block,[Ar] 3d2 4s2,47.867,1.54,5.7 × 10⁻³,1,solid,solid,,,Rare,mines,Elements,,,1941,3560,4.506,0.523
+Vanadium,V,,23,5,4,d-block,[Ar] 3d3 4s2,50.942,1.63,1.2 × 10⁻⁴,1,solid,solid,,0,Epic,mines,Elements,,,2183,3680,6.11,0.489
+Chromium,Cr,,24,6,4,d-block,[Ar] 3d5 4s1,51.996,1.66,1.0 × 10⁻⁴,1,solid,solid,,,Rare,mines,Elements,,,2180,2944,7.15,0.449
+Manganese,Mn,,25,7,4,d-block,[Ar] 3d5 4s2,54.938,1.55,9.5 × 10⁻⁴,1,solid,solid,,,Rare,mines,Elements,,,1519,2334,7.21,0.479
+Cobalt,Co,,27,9,4,d-block,[Ar] 3d7 4s2,58.933,1.88,2.5 × 10⁻⁵,1,solid,solid,,,Rare,mines,Elements,,,1768,3200,8.9,0.421
+Nickel,Ni,,28,10,4,d-block,[Ar] 3d8 4s2,58.693,1.91,8.4 × 10⁻⁵,1,solid,solid,,,Rare,mines,Elements,,,1728,3186,8.908,0.444
+Germanium,Ge,,32,14,4,p-block,[Ar] 3d10 4s2 4p2,72.63,2.01,1.5 × 10⁻⁶,1,solid,solid,,0,Epic,mines,Elements,,,1211.4,3106,5.323,0.32
+Arsenic,As,,33,15,4,p-block,[Ar] 3d10 4s2 4p3,74.922,2.18,1.8 × 10⁻⁶,1,solid,solid,,0,Rare,mines,Elements,,,1090,887,5.727,0.329
+Selenium,Se,,34,16,4,p-block,[Ar] 3d10 4s2 4p4,78.971,2.55,5.0 × 10⁻⁸,1,solid,solid,,0,Epic,mines,Elements,,,453,958,4.81,0.321
+Rubidium,Rb,,37,1,5,s-block,[Kr] 5s1,85.468,0.82,9.0 × 10⁻⁵,1,solid,solid,,0,Legendary,mines,Elements,,,312.46,961,1.532,0.363
+Strontium,Sr,,38,2,5,s-block,[Kr] 5s2,87.62,0.95,3.7 × 10⁻⁴,1,solid,solid,,,Rare,mines,Elements,,,1050,1655,2.64,0.301
+Yttrium,Y,,39,3,5,d-block,[Kr] 4d1 5s2,88.906,1.22,3.3 × 10⁻⁵,1,solid,solid,,0,Epic,mines,Elements,,,1799,3609,4.472,0.298
+Zirconium,Zr,,40,4,5,d-block,[Kr] 4d2 5s2,91.224,1.33,1.7 × 10⁻⁴,1,solid,solid,,,Rare,mines,Elements,,,2128,4682,6.52,0.278
+Niobium,Nb,,41,5,5,d-block,[Kr] 4d4 5s1,92.906,1.6,2.0 × 10⁻⁵,1,solid,solid,,0,Epic,mines,Elements,,,2750,5017,8.57,0.265
+Molybdenum,Mo,,42,6,5,d-block,[Kr] 4d5 5s1,95.95,2.16,1.2 × 10⁻⁶,1,solid,solid,,,Rare,mines,Elements,,,2896,4912,10.28,0.251
+Technetium,Tc,,43,7,5,d-block,[Kr] 4d5 5s2,[97],1.9,–,1,solid,solid,,,Atomic,mines,Elements,"Although it has no stable isotopes, it can be found in some uranium of thorium decay chains.",,2430,4538,11,–
+Ruthenium,Ru,,44,8,5,d-block,[Kr] 4d7 5s1,101.07,2.2,1.0 × 10⁻⁹,1,solid,solid,,2,Mythic,mines,Elements,Part of the super rare PGMs.,,2607,4423,12.45,0.238
+Rhodium,Rh,,45,9,5,d-block,[Kr] 4d8 5s1,102.91,2.28,1.0 × 10⁻⁹,1,solid,solid,,2,Mythic,mines,Elements,Part of the super rare PGMs. Catalytic converters go brr,,2237,3968,12.41,0.243
+Palladium,Pd,,46,10,5,d-block,[Kr] 4d10,106.42,2.2,1.5 × 10⁻⁸,1,solid,solid,,2,Mythic,mines,Elements,Part of the super rare PGMs.,,1828.05,3236,12.023,0.244
+Cadmium,Cd,,48,12,5,d-block,[Kr] 4d10 5s2,112.41,1.69,1.6 × 10⁻⁷,1,solid,solid,,0,Epic,mines,Elements,,,594.22,1040,8.65,0.232
+Indium,In,,49,13,5,p-block,[Kr] 4d10 5s2 5p1,114.82,1.78,2.5 × 10⁻⁷,1,solid,solid,,0,Epic,mines,Elements,,,429.75,2345,7.31,0.233
+Tin,Sn,,50,14,5,p-block,[Kr] 4d10 5s2 5p2,118.71,1.96,2.3 × 10⁻⁶,1,solid,solid,,0,Rare,mines,Elements,,,505.08,2875,7.265,0.228
+Antimony,Sb,,51,15,5,p-block,[Kr] 4d10 5s2 5p3,121.76,2.05,2.0 × 10⁻⁷,1,solid,solid,,0,Epic,mines,Elements,,,903.78,1860,6.697,0.207
+Tellurium,Te,,52,16,5,p-block,[Kr] 4d10 5s2 5p4,127.6,2.1,1.0 × 10⁻⁹,1,solid,solid,,0,Epic,mines,Elements,,,722.66,1261,6.24,0.202
+Caesium,Cs,,55,1,6,s-block,[Xe] 6s1,132.91,0.79,3.0 × 10⁻⁶,1,solid,solid,,0,Legendary,mines,Elements,,,301.59,944,1.93,0.242
+Barium,Ba,,56,2,6,s-block,[Xe] 6s2,137.33,0.89,4.3 × 10⁻⁴,1,solid,solid,,,Rare,mines,Elements,,,1000,2170,3.51,0.204
+Lanthanum,La,,57,f-block groups,6,f-block,[Xe] 5d1 6s2,138.91,1.1,3.9 × 10⁻⁵,1,solid,solid,,0,Epic,mines,Elements,,,1193,3737,6.162,0.195
+Cerium,Ce,,58,Lanthanides,6,f-block,[Xe] 4f1 5d1 6s2,140.12,1.12,6.7 × 10⁻⁵,1,solid,solid,,0,Rare,mines,Elements,,,1068,3716,6.77,0.192
+Praseodymium,Pr,,59,Lanthanides,6,f-block,[Xe] 4f3 6s2,140.91,1.13,9.2 × 10⁻⁶,1,solid,solid,,0,Epic,mines,Elements,,,1208,3793,6.77,0.193
+Neodymium,Nd,,60,Lanthanides,6,f-block,[Xe] 4f4 6s2,144.24,1.14,4.2 × 10⁻⁵,1,solid,solid,,0,Epic,mines,Elements,,,1297,3347,7.01,0.19
+Promethium,Pm,,61,Lanthanides,6,f-block,[Xe] 4f5 6s2,[145],1.13,–,1,solid,solid,,,Atomic,mines,Elements,"Although it has no stable isotopes, it can be found in some uranium of thorium decay chains.",,1315,3273,7.26,–
+Samarium,Sm,,62,Lanthanides,6,f-block,[Xe] 4f6 6s2,150.36,1.17,7.1 × 10⁻⁶,1,solid,solid,,0,Epic,mines,Elements,,,1345,2067,7.52,0.197
+Europium,Eu,,63,Lanthanides,6,f-block,[Xe] 4f7 6s2,151.96,1.2,2.0 × 10⁻⁶,1,solid,solid,,0,Legendary,mines,Elements,,,1099,1802,5.244,0.182
+Gadolinium,Gd,,64,Lanthanides,6,f-block,[Xe] 4f7 5d1 6s2,157.25,1.2,6.2 × 10⁻⁶,1,solid,solid,,0,Epic,mines,Elements,,,1585,3546,7.9,0.236
+Terbium,Tb,,65,Lanthanides,6,f-block,[Xe] 4f9 6s2,158.93,1.2,1.2 × 10⁻⁶,1,solid,solid,,0,Legendary,mines,Elements,,,1629,3503,8.23,0.182
+Dysprosium,Dy,,66,Lanthanides,6,f-block,[Xe] 4f10 6s2,162.5,1.22,5.2 × 10⁻⁶,1,solid,solid,,0,Epic,mines,Elements,,,1680,2840,8.54,0.17
+Holmium,Ho,,67,Lanthanides,6,f-block,[Xe] 4f11 6s2,164.93,1.23,1.3 × 10⁻⁶,1,solid,solid,,0,Legendary,mines,Elements,,,1734,2993,8.79,0.165
+Erbium,Er,,68,Lanthanides,6,f-block,[Xe] 4f12 6s2,167.26,1.24,3.5 × 10⁻⁶,1,solid,solid,,0,Legendary,mines,Elements,,,1802,3141,9.066,0.168
+Thulium,Tm,,69,Lanthanides,6,f-block,[Xe] 4f13 6s2,168.93,1.25,5.2 × 10⁻⁷,1,solid,solid,,0,Legendary,mines,Elements,,,1818,2223,9.32,0.16
+Ytterbium,Yb,,70,Lanthanides,6,f-block,[Xe] 4f14 6s2,173.05,1.1,3.2 × 10⁻⁶,1,solid,solid,,0,Legendary,mines,Elements,,,1097,1469,6.9,0.155
+Lutetium,Lu,,71,Lanthanides,6,d-block,[Xe] 4f14 5d1 6s2,174.97,1.27,8.0 × 10⁻⁷,1,solid,solid,,0,Legendary,mines,Elements,,,1925,3675,9.841,0.154
+Hafnium,Hf,,72,4,6,d-block,[Xe] 4f14 5d2 6s2,178.49,1.3,3.0 × 10⁻⁶,1,solid,solid,,0,Epic,mines,Elements,,,2506,4876,13.31,0.144
+Tantalum,Ta,,73,5,6,d-block,[Xe] 4f14 5d3 6s2,180.95,1.5,2.0 × 10⁻⁶,1,solid,solid,,0,Epic,mines,Elements,,,3290,5731,16.69,0.14
+Tungsten,W,,74,6,6,d-block,[Xe] 4f14 5d4 6s2,183.84,2.36,1.3 × 10⁻⁶,1,solid,solid,,0,Epic,mines,Elements,W Tungsten,,3695,6203,19.25,0.132
+Rhenium,Re,,75,7,6,d-block,[Xe] 4f14 5d5 6s2,186.21,1.9,–,1,solid,solid,,2,Legendary,mines,Elements,Not part of the ,,3459,5869,21.02,0.137
+Osmium,Os,,76,8,6,d-block,[Xe] 4f14 5d6 6s2,190.23,2.2,2.0 × 10⁻⁹,1,solid,solid,,2,Mythic,mines,Elements,Part of the super rare PGMs.,,3306,5285,22.59,0.13
+Iridium,Ir,,77,9,6,d-block,[Xe] 4f14 5d7 6s2,192.22,2.2,1.0 × 10⁻⁹,1,solid,solid,,2,Mythic,mines,Elements,Part of the super rare PGMs.,,2719,4701,22.56,0.131
+Platinum,Pt,,78,10,6,d-block,[Xe] 4f14 5d9 6s1,195.08,2.28,5.0 × 10⁻⁹,1,solid,solid,,2,Mythic,mines,Elements,Part of the super rare PGMs.,,2041.4,4098,21.45,0.133
+Thallium,Tl,,81,13,6,p-block,[Xe] 4f14 5d10 6s2 6p1,204.38,1.62,8.5 × 10⁻⁷,1,solid,solid,,0,Legendary,mines,Elements,,,577,1746,11.85,0.129
+Lead,Pb,,82,14,6,p-block,[Xe] 4f14 5d10 6s2 6p2,207.2,1.87 (2+),1.4 × 10⁻⁵,1,solid,solid,,0,Uncommon,mines,Elements,,,600.61,2022,11.34,0.129
+Bismuth,Bi,,83,15,6,p-block,[Xe] 4f14 5d10 6s2 6p3,208.98,2.02,9.0 × 10⁻⁹,1,solid,solid,,0,Epic,mines,Elements,best element fr,https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Wismut_Kristall_und_1cm3_Wuerfel.jpg/960px-Wismut_Kristall_und_1cm3_Wuerfel.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail,544.7,1837,9.78,0.122
+Polonium,Po,,84,16,6,p-block,[Xe] 4f14 5d10 6s2 6p4,[209],2,–,1,solid,solid,,,Atomic,mines,Elements,"Although it has no stable isotopes, it can be found in some uranium of thorium decay chains.",,527,1235,9.196,–
+Astatine,At,,85,17,6,p-block,[Xe] 4f14 5d10 6s2 6p5,[210],2.2,–,1,unknown,unknown,,,Atomic,mines,Elements,"Although it has no stable isotopes, it can be found in some uranium of thorium decay chains.",,575,610,(8.91–8.95),–
+Radon,Rn,,86,18,6,p-block,[Xe] 4f14 5d10 6s2 6p6,[222],2.2,–,1,gas,gas,,2,Mythic,cryo,Elements,"Although it has no stable isotopes, this gas is found in the uranium-238 decay chain, and also present in air.",,202,211.3,0.00973,0.094
+Francium,Fr,,87,1,7,s-block,[Rn] 7s1,[223],>0.79,–,1,unknown,unknown,,,Atomic,mines,Elements,"Although it has no stable isotopes, it can be found in some uranium of thorium decay chains.",,281,890,-2.48,–
+Radium,Ra,,88,2,7,s-block,[Rn] 7s2,[226],0.9,–,1,solid,solid,,,Atomic,mines,Elements,"Although it has no stable isotopes, it can be found in some uranium of thorium decay chains.",,973,2010,5.5,0.094
+Actinium,Ac,,89,f-block groups,7,f-block,[Rn] 6d1 7s2,[227],1.1,–,1,solid,solid,,4,Mythic,mines,Elements,"Like its' similarly-named sister element, it is occasionally found in radioactive decay chains such as uranium-238. It is mostly found nowadays in depleted reactor fuel.",,1323,3471,10,0.12
+Thorium,Th,,90,Actinides,7,f-block,[Rn] 6d2 7s2,232.04,1.3,9.6 × 10⁻⁶,1,solid,solid,,0,Rare,mines,Elements,,,2115,5061,11.7,0.113
+Protactinium,Pa,,91,Actinides,7,f-block,[Rn] 5f2 6d1 7s2,231.04,1.5,–,1,solid,solid,,4,Mythic,mines,Elements,"Like its' similarly-named sister element, it is occasionally found in radioactive decay chains such as uranium-238. It is mostly found nowadays in depleted reactor fuel.",,1841,4300,15.37,–
+Uranium,U,,92,Actinides,7,f-block,[Rn] 5f3 6d1 7s2,238.03,1.38,2.7 × 10⁻⁶,1,solid,solid,,0,Epic,mines,Elements,Radioactive,,1405.3,4404,19.1,0.116
+Neptunium,Np,,93,Actinides,7,f-block,[Rn] 5f4 6d1 7s2,[237],1.36,–,1,solid,solid,,4,Mythic,mines,Elements,,,917,4273,20.45,–
+Plutonium,Pu,,94,Actinides,7,f-block,[Rn] 5f6 7s2,[244],1.28,–,1,solid,solid,,4,Mythic,mines,Elements,,,912.5,3501,19.85,–
+Americium,Am,,95,Actinides,7,f-block,[Rn] 5f7 7s2,[243],1.13,–,1,solid,solid,,,Atomic,N/A,Elements,,,1449,2880,12,–
+Curium,Cm,,96,Actinides,7,f-block,[Rn] 5f7 6d1 7s2,[247],1.28,–,1,solid,solid,,,Atomic,N/A,Elements,,,1613,3383,13.51,–
+Berkelium,Bk,,97,Actinides,7,f-block,[Rn] 5f9 7s2,[247],1.3,–,1,solid,solid,,,Atomic,N/A,Elements,,,1259,2900,14.78,–
+Californium,Cf,,98,Actinides,7,f-block,[Rn] 5f10 7s2,[251],1.3,–,1,solid,solid,,,Atomic,N/A,Elements,,,1173,-1743,15.1,–
+Einsteinium,Es,,99,Actinides,7,f-block,[Rn] 5f11 7s2,[252],1.3,–,1,solid,solid,,,Atomic,N/A,Elements,,,1133,-1269,8.84,–
+Fermium,Fm,,100,Actinides,7,f-block,[Rn] 5f12 7s2,[257],1.3,–,1,unknown,unknown,,,Atomic,N/A,Elements,,,(1125/1800),–,-9.7,–
+Mendelevium,Md,,101,Actinides,7,f-block,[Rn] 5f13 7s2,[258],1.3,–,1,unknown,unknown,,,Atomic,N/A,Elements,,,-1100,–,-10.3,–
+Nobelium,No,,102,Actinides,7,f-block,[Rn] 5f14 7s2,[259],1.3,–,1,unknown,unknown,,,Atomic,N/A,Elements,,,-1100,–,-9.9,–
+Lawrencium,Lr,,103,Actinides,7,d-block,[Rn] 5f14 7s2 7p1,[266],1.3,–,1,unknown,unknown,,,Atomic,N/A,Elements,,,-1900,–,-14.4,–
+Rutherfordium,Rf,,104,4,7,d-block,[Rn] 5f14 6d2 7s2,[267],–,–,1,unknown,unknown,,,Atomic,N/A,Elements,,,-2400,-5800,-17,–
+Dubnium,Db,,105,5,7,d-block,[Rn] 5f14 6d3 7s2,[268],–,–,1,unknown,unknown,,,Atomic,N/A,Elements,,,–,–,-21.6,–
+Seaborgium,Sg,,106,6,7,d-block,[Rn] 5f14 6d4 7s2,[267],–,–,1,unknown,unknown,,,Atomic,N/A,Elements,,,–,–,(23–24),–
+Bohrium,Bh,,107,7,7,d-block,[Rn] 5f14 6d5 7s2,[270],–,–,1,unknown,unknown,,,Atomic,N/A,Elements,,,–,–,(26–27),–
+Hassium,Hs,,108,8,7,d-block,[Rn] 5f14 6d6 7s2,[271],–,–,1,unknown,unknown,,,Atomic,N/A,Elements,,,–,–,(27–29),–
+Meitnerium,Mt,,109,9,7,d-block,[Rn] 5f14 6d7 7s2,[278],–,–,1,unknown,unknown,,,Atomic,N/A,Elements,,,–,–,(27–28),–
+Darmstadtium,Ds,,110,10,7,d-block,[Rn] 5f14 6d8 7s2,[281],–,–,1,unknown,unknown,,,Atomic,N/A,Elements,,,–,–,(26–27),–
+Roentgenium,Rg,,111,11,7,d-block,[Rn] 5f14 6d9 7s2,[282],–,–,1,unknown,unknown,,,Atomic,N/A,Elements,,,–,–,(22–24),–
+Copernicium,Cn,,112,12,7,d-block,[Rn] 5f14 6d10 7s2,[285],–,–,1,unknown,unknown,,,Atomic,N/A,Elements,,,(283±11),(340±10),-14,–
+Nihonium,Nh,,113,13,7,p-block,[Rn] 5f14 6d10 7s2 7p1,[286],–,–,1,unknown,unknown,,,Atomic,N/A,Elements,,,-700,-1400,-16,–
+Flerovium,Fl,,114,14,7,p-block,[Rn] 5f14 6d10 7s2 7p2,[289],–,–,1,unknown,unknown,,,Atomic,N/A,Elements,,,(284±50),–,(11.4±0.3),–
+Moscovium,Mc,,115,15,7,p-block,[Rn] 5f14 6d10 7s2 7p3,[290],–,–,1,unknown,unknown,,,Atomic,N/A,Elements,,,-700,-1400,-13.5,–
+Livermorium,Lv,,116,16,7,p-block,[Rn] 5f14 6d10 7s2 7p4,[293],–,–,1,unknown,unknown,,,Atomic,N/A,Elements,,,-700,-1100,-12.9,–
+Tennessine,Ts,,117,17,7,p-block,[Rn] 5f14 6d10 7s2 7p5,[294],–,–,1,unknown,unknown,,,Atomic,N/A,Elements,,,-700,-883,(7.1–7.3),–
+Oganesson,Og,,118,18,7,p-block,[Rn] 5f14 6d10 7s2 7p6,[294],–,–,1,unknown,unknown,,,Atomic,N/A,Elements,,,(325±15),(450±10),-7,–
+Trinitrotoluene,C₇H₅N₃O₆,Arenes,,,,,,,,,1,solid,solid,,0,Epic,oil,Organic Molecules,boooom,https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Trinitrotoluene_v2.svg/250px-Trinitrotoluene_v2.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail,353.5,513.1,,
+Iron (II) Ion,Fe²⁺,Fe,,,,,,,,,2,solid,aqueous,,2,Uncommon,electrolysis,Elements,,,,,,
+Iron (III) Ion,Fe³⁺,Fe,,,,,,,,,3,solid,aqueous,,2,Uncommon,electrolysis,Elements,,,,,,
+Magnesium,Mg²⁺,Mg,,,,,,,,,2,solid,aqueous,,0,Common,electrolysis,Elements,,,,,,
+Chromium (VI) Ion,Cr⁶⁺,Cr,,,,,,,,,4,solid,aqueous,,3,Legendary,electrolysis,Elements,,,,,,
+Chromium (III) Ion,Cr³⁺,Cr,,,,,,,,,3,solid,aqueous,,1,Epic,electrolysis,Elements,,,,,,
+Calcium Ion,Ca²⁺,Ca,,,,,,,,,2,solid,aqueous,,0,Common,electrolysis,Elements,,,,,,
+Chromium (II) Ion,Cr²⁺,Cr,,,,,,,,,2,solid,aqueous,,1,Epic,electrolysis,Elements,,,,,,
+Copper (II) Ion,Cu²⁺,Cu,,,,,,,,,2,solid,aqueous,,0,Uncommon,electrolysis,Elements,,,,,,
+Managanese (II) Ion,Mn²⁺,Mn,,,,,,,,,2,solid,aqueous,,0,Uncommon,electrolysis,Elements,,,,,,
+Managanese (VII) Ion,Mn⁷⁺,Mn,,,,,,,,,3,solid,aqueous,,0,Legendary,electrolysis,Elements,,,,,,
+Lithium Ion,Li⁺,Li,,,,,,,,,2,solid,aqueous,,0,Uncommon,electrolysis,Elements,,,,,,
+Sodium Ion,Na⁺,Na,,,,,,,,,2,solid,aqueous,,0,Uncommon,electrolysis,Elements,,,,,,
+Potassium Ion,K⁺,K,,,,,,,,,2,solid,aqueous,,0,Uncommon,electrolysis,Elements,,,,,,
+Cyclohexane,C₆H₁₂,Cycloalkanes,,,,,,,,,1,liquid,liquid,1,0,Uncommon,oil,Organic Molecules,,,279.7,353.9,0.7739,1.84
+Pyridine,C₅H₅N,Heterocyclics,,,,,,,,,1,liquid,liquid,1,0,Rare,oil,Organic Molecules,,,231.5,388.4,0.9819,1.67
+Ethylene oxide,C₂H₄O,Epoxides,,,,,,,,,1,gas,gas,1,0,Rare,oil,Organic Molecules,,,161.5,283.8,0.00197,1.09
+Polyethene,(C₂H₄)n,Polymers,,,,,,,,,1,solid,solid,1,0,Common,oil,Organic Molecules,,,400,–,0.95,2.3
+Hydrogen Peroxide,H₂O₂,,,,,,,,,,1,liquid,liquid,,,Rare,flask,Basics,,,,,,
+Phosphorus (White),P₄,P,,,,,,,,,2,solid,solid,,0,Rare,mines,Elements,,,,,,
+Cyclo-heptasulfur,S₇,S,,,,,,,,,3,solid,solid,,,Epic,mines,Elements,allotrope,,,,,
+Cyclo-hexasulfur,S₆,S,,,,,,,,,2,solid,solid,,,Rare,mines,Elements,allotrope,,,,,
+Ozone,O₃,O,,,,,,,,,4,liquid,liquid,,1,Epic,cryo,Elements,,,81,161,,
+Carbon-14,¹⁴C,C,,,,,,,,,4,solid,solid,,,Atomic,mines,Elements,,,,,,
+Buckminsterfullerene,C₆₀,C,,,,,,,,,3,solid,solid,,,Epic,mines,Elements,,,,,,
+Mercury(II) sulfate,HgSO₄,Sulfates,,,,,,,,,1,solid,solid,,0,Rare,mines,Salts,Used in organic synthesis,,,,,
+</script>
+<script src="config.js"></script>
+<script>
+// Loads chemicals.csv from the same folder as this page, so the data can be updated without touching the HTML.
+// If that is not possible (e.g. the page was opened from a file), the copy embedded above is used.
+(function(){try{
+ var x=new XMLHttpRequest();x.open("GET","chemicals.csv?v="+Date.now(),false);x.send();
+ if(x.status!==200||x.responseText.length<2000)return;
+ function parse(s){var r=[],row=[],c="",q=false,i,ch;for(i=0;i<s.length;i++){ch=s[i];if(q){if(ch==='"'){if(s[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+   else if(ch==='"')q=true;else if(ch===","){row.push(c);c=""}else if(ch==="\n"){row.push(c);c="";r.push(row);row=[]}else c+=ch}
+  if(c!==""||row.length){row.push(c);r.push(row)}return r}
+ function toCsv(r){return r.map(function(a){return a.map(function(v){return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(",")}).join("\n")+"\n"}
+ var SUB="₀₁₂₃₄₅₆₇₈₉",SUP="⁰¹²³⁴⁵⁶⁷⁸⁹",RM={I:1,II:2,III:3,IV:4,V:5,VI:6,VII:7,VIII:8};
+ function tr(s,m){return s.replace(/\d/g,function(d){return m[+d]})}
+ // same conversion embed_csv.py does: H2SO4 -> H₂SO₄, CuSO4.5H2O -> CuSO₄·5H₂O, Fe(II) -> Fe²⁺
+ function fix(f){f=f.replace(/(?<=[A-Za-z)\]])\((VIII|VII|VI|IV|V|III|II|I)\)/g,function(m,g){return(RM[g]>1?tr(String(RM[g]),SUP):"")+"⁺"});
+  if(/\d\.\d?[A-Z]/.test(f))f=f.replace(/\./g,"·");return f.replace(/(?<=[A-Za-z)\]])\d+/g,function(m){return tr(m,SUB)})}
+ var rows=parse(x.responseText.replace(/^\uFEFF/,"").replace(/\r\n/g,"\n"));
+ var hd=rows[0].map(function(s){return s.trim().toLowerCase()}),fis=["formula","album"].map(function(c){return hd.indexOf(c)}).filter(function(i){return i>=0});
+ for(var i=1;i<rows.length;i++)fis.forEach(function(fi){if(rows[i].length>fi)rows[i][fi]=fix(rows[i][fi])});
+ document.getElementById("chem-csv").textContent=toCsv(rows);
+}catch(e){}})();
+</script>
+<script>
+// ===== CONFIG =====
+const MAX=20, INT=180000 /* a flask refills every 3 min */, RATE=[50,27.5,15,5,2,0.45,0.05], BASE=[5,10,25,60,150,400,1500], XPT=[10,20,40,90,200,500,2000], ATOMP=0.0005 /* ATOMP = universal chance (0.05%) that ANY pull in ANY pack becomes an Atomic item; RATE[6] is the extra 0.05% (taken from Mythic) for packs that list an Atomic item in Obtaining */, RADP=0.05 /* RATE = % chance of each rarity (Common..Mythic); RADP = chance a pull is radioactive */, BULK=10;
+const TN=["Common","Uncommon","Rare","Epic","Legendary","Mythic","Atomic"], STN={s:"Solid",l:"Liquid",g:"Gas",aq:"Aqueous"};
+// entry: "symbol|formula|IUPAC name|states" where states are state+tier (s l g aq, tier 0-4). The first state is the basic state; the others are special.
+// ===== DATABASE =====
+// All chemicals live in chemicals.csv (embedded below in <script id="chem-csv">). One row = one version (state) of a chemical.
+// Rows with the same "name" are grouped into one box. Columns: name, formula, symbol, state (s/l/g/aq), special (normal/special), rarity,
+// weight (blank = automatic from rarity), method (flask/mines/oil/cryo/electrolysis), tab (Elements | Basics | Salts | Acids & Bases | Organic Molecules, with the family in the Album column), description, image, mpt, bpt.
+function parseCSV(t){const R=[];let r=[],f="",q=false;t=t.trim(); // also strips the BOM Excel adds
+ for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c==='"')q=true;else if(c===","){r.push(f);f=""}
+  else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;r.push(f);f="";R.push(r);r=[]}else f+=c}
+ if(f||r.length){r.push(f);R.push(r)}
+ const H=R.shift().map(x=>x.trim().toLowerCase());return R.filter(r=>r.some(x=>x.trim())).map(r=>Object.fromEntries(H.map((k,i)=>[k,(r[i]||"").trim()])))}
+const SYMZ="H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og".split(" ");
+const CH={}, IT=[], IX=[], AWX={}, order={}, seen=new Set(), TABS_={"Elements":"el","Basics":"basic","Salts":"salt","Acids & Bases":"ab"};
+const SC={solid:"s",liquid:"l",gas:"g",aqueous:"aq"}, sc=v=>SC[(v||"").toLowerCase()]||"u", slug=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,"_");
+TN.push("N/A");STN.u="Unknown";
+// A "chemical" (CH) = every row with the same Album (or, if blank, Formula) AND tab (versions/isomers/allotropes). IT = obtainable items, IX = Obtaining "N/A" items (shown, never counted)
+parseCSV(document.getElementById("chem-csv").textContent).forEach((r,n)=>{
+ const [tb,g0]=r.tab.split(":").map(x=>x.trim()),org=tb&&tb!=="N/A"&&!TABS_[tb],sf=tb==="Salts"&&!!r.album,grp=g0||((org||sf)?r.album:""), /* Salts: the Album column is the anion album, e.g. Chlorides */ // organic rows: the Album column is the family
+  gid=((org||sf)?r.formula+"|"+tb+"|"+grp:(r.album||r.formula)+"|"+r.tab).toLowerCase(),t=TN.indexOf(r.rarity),z=+r["atomic number"];
+ r.tier=t<0?7:t;r.std=sc(r["standard state"]||r.state);r.code=sc(r.state||r["standard state"]);r.special=+r.aura||0;r.method=r.obtaining;r.ver=+r.version||1;
+ r.obt=((r.obtaining||"N/A").toUpperCase()!=="N/A"||r.tier===6)&&r.tier<7; /* Atomic items are always obtainable (universal override) */if(!r.obt)r.special=0; /* unobtainable items never show an aura */ r.k=slug(r.name)+"|"+r.code;if(seen.has(r.k))r.k+="#"+r.ver;seen.add(r.k);
+ if(z&&/^[\d.]+$/.test(r["atomic weight"]))AWX[SYMZ[z-1]]=parseFloat(r["atomic weight"]);
+ if(!CH[gid]){CH[gid]={f:sf?r.formula:(r.album||r.formula),n:r.name,cat:TABS_[tb]||(tb&&tb!=="N/A"?"org":"none"),grp:grp||"",sym:"",v:99};order[gid]=n}
+ if(CH[gid].cat==="el"&&!CH[gid].sym&&z)CH[gid].sym=SYMZ[z-1]||"";
+ if(+r.version<CH[gid].v||(+r.version||1)<CH[gid].v){CH[gid].v=+r.version||1;CH[gid].n=r.name}
+ (r.obt?IT:IX).push([gid,r.code,r.tier,r])}); // item = [chemical id, state code, rarity tier, csv row]
+const ALL=[...IT,...IX].sort((a,b)=>order[a[0]]-order[b[0]]||a[3].ver-b[3].ver);
+{const v1={};ALL.forEach(i=>{v1[i[0]]=v1[i[0]]||i[3]}); // later versions copy missing properties from version 1
+ ALL.forEach(i=>{const r=i[3],b=v1[i[0]];if(r!==b)["melting point","boiling point","specific heat capacity","image","density","atomic number","group","period","block","electron configuration","atomic weight","electronegativity","abundance in crust"].forEach(k=>{if(!r[k]&&b[k])r[k]=b[k]})})}
+const inPool=(i,k)=>(i[3].obtaining||"N/A").toUpperCase()!=="N/A"&&(i[3].method||"flask").toLowerCase().split(/[,;\/|]/).map(x=>x.trim()).includes(k), poolOf=i=>i[3].method||"flask", ORG=[...new Set(Object.values(CH).filter(c=>c.cat==="org").map(c=>c.grp))];
+ORG.forEach(g=>CH["fam:"+g]={f:g,n:"Album",cat:"fam",grp:g,sym:""}); // each organic family is one album
+const SALTF=[...new Set(Object.values(CH).filter(c=>c.cat==="salt"&&c.grp).map(c=>c.grp))];
+SALTF.forEach(g=>CH["fam:"+g]={f:g,n:"Album",cat:"fam",grp:g,sym:""}); // each anion album ("Chlorides") is one album too
+const PACKS={flask:{n:"Flask",ic:"🧪",d:"Contains miscellaneous chemicals."},
+ mines:{n:"Mines",ic:"⛏️",d:"Collect elements in the periodic tables from ores."},
+ oil:{n:"Oil Refinery",ic:"🛢️",d:"Collect not only hydrocarbons but also organic molecules here."},
+ cryo:{n:"Cryofreezer",ic:"❄️",d:"Freezes chemicals close to absolute zero. Can be used to distil air."},
+ electrolysis:{n:"Electrolysis",ic:"⚡",d:"Collect metal cations."}}; // key = the tag written in the Obtaining column; ic is only used for badges and the pull animation
+const PT=["H . . . . . . . . . . . . . . . . He","Li Be . . . . . . . . . . B C N O F Ne","Na Mg . . . . . . . . . . Al Si P S Cl Ar",
+"K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr","Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe",
+"Cs Ba La Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn","Fr Ra Ac Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og",
+". . . . . . . . . . . . . . . . . .",
+". . . Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu .",
+". . . Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr ."];
+const K=i=>i[3].k, ITM=Object.fromEntries(ALL.map(i=>[K(i),i])), ELM={};Object.keys(CH).forEach(c=>{if(CH[c].sym)ELM[CH[c].sym]=c});
+const mem=c=>i=>c.startsWith("fam:")?(CH[i[0]].cat==="org"||CH[i[0]].cat==="salt")&&"fam:"+CH[i[0]].grp===c:i[0]===c, stOf=c=>ALL.filter(mem(c)), stOb=c=>IT.filter(mem(c)), isSp=i=>+i[3].special>0, lab=i=>i[3].name+" ("+STN[i[1]].toLowerCase()+")";
+const lvlOf=x=>Math.floor(Math.sqrt(x/40))+1, xpFor=l=>40*(l-1)*(l-1);
+
+// ===== BADGES =====
+const have=c=>stOb(c).some(i=>S.inv[K(i)]>0), RN=["I","II","III","IV","V"], rn=(f,k)=>(f.rn||RN)[k];
+const POS={};PT.forEach((r,p)=>r.split(" ").forEach((x,g)=>{if(ELM[x])POS[x]={p:p+1,g:g+1}}));
+// f-block elements count as period 6 (La) / 7 (Ac); La and Ac themselves sit in the main table body
+"Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu".split(" ").forEach(x=>{if(ELM[x])POS[x]={p:6,g:0,f:"La"}});"Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr".split(" ").forEach(x=>{if(ELM[x])POS[x]={p:7,g:0,f:"Ac"}});
+const POSK=()=>Object.keys(POS).filter(x=>IT.some(i=>i[0]===ELM[x]));
+const PERD=[["1",1],["2",2],["3",3],["4",4],["5",5],["6",6],["6 (La)",6,"La"],["7",7],["7 (Ac)",7,"Ac"]];
+const PER=()=>PERD.map(([n,p,f])=>{const els=POSK().filter(x=>POS[x].p===p&&(POS[x].f||"")===(f||"")),k=els.filter(x=>have(ELM[x])).length;return{n,els,have:k,all:els.length,ok:els.length>0&&k===els.length}});
+const BADGES=[
+ {id:"exp",g:"Experiments",n:"Chemist",i:"🔬",t:[5,25,125,500,2500],v:()=>S.opened,d:n=>"Run "+n+" experiments"},
+ {id:"leg",g:"Luck",n:"Jackpot",i:"🎰",t:[1,3,5,10,25],v:()=>S.rc[4],d:n=>"Pull "+n+" Legendar"+(n>1?"ies":"y")},
+ {id:"unl",g:"Luck",n:"Unlucky",i:"🌧️",d:()=>"A block of 10 pulls with 9 commons and 1 uncommon"},
+ {id:"soc",g:"Social",n:"Socialite",i:"🤝",t:[1,3,5,10,25],v:()=>S.friends.length,d:n=>"Have "+n+" friend"+(n>1?"s":"")},
+ {id:"trd",g:"Trading",n:"Trader",i:"🔄",t:[1,5,10,25,50],v:()=>S.trades||0,d:n=>"Complete "+n+" trade"+(n>1?"s":"")},
+ {id:"pdr",g:"Periodic table",n:"Period collector",i:"🧱",t:[1,3,5,7,9],rn:["I","III","V","VII","IX"],v:()=>PER().filter(x=>x.ok).length,d:n=>"Complete "+n+" period"+(n>1?"s":"")+" of the periodic table"},
+ {id:"grp",g:"Groups",n:"Group collector",i:"🧬",t:[1,3,5,10,18],rn:["I","III","V","X","XVIII"],v:()=>GRP().filter(x=>x.ok).length,d:n=>"Complete "+n+" group"+(n>1?"s":"")+" of the periodic table"}];
+// a group counts once it has at least one available element and you own every one of them
+const GRP=()=>Array.from({length:18},(_,i)=>{const g=i+1,els=POSK().filter(x=>POS[x].g===g),n=els.filter(x=>have(ELM[x])).length;return{g,els,have:n,all:els.length,ok:els.length>0&&n===els.length}});
+const selT={};
+const bk=(f,k)=>f.id+"_"+k;
+function checkBadges(){let ch=false;BADGES.forEach(f=>{if(!f.t)return;const v=f.v();f.t.forEach((x,k)=>{if(v>=x&&!S.badges[bk(f,k)]){S.badges[bk(f,k)]=Date.now();toast("🏅 "+f.n+" "+rn(f,k));ch=true}})});return ch}
+function award(id){const f=BADGES.find(x=>x.id===id);if(f&&!S.badges[bk(f,0)]){S.badges[bk(f,0)]=Date.now();toast("🏅 "+f.n)}}
+function toast(t){const e=h("div",{className:"toast"},t);$("toasts").append(e);sBig(2);setTimeout(()=>e.remove(),4000)}
+function modal(...kids){let ov=$("bov");if(!ov){ov=h("div",{id:"bov",on:e=>{if(e.target===ov)ov.remove()}});document.body.append(ov)}
+ ov.textContent="";ov.append(h("div",{className:"modal"},h("button",{className:"btn sm close","aria-label":"Close",on:()=>ov.remove()},"✕"),...kids));return ov}
+function pctEarned(key){const us=getUsers(),ns=Object.keys(us).filter(n=>!us[n].admin);let tot=0,got=0;
+ ns.forEach(n=>{tot++;const s=n===ACC.cur?S:LS.get("cg_save_"+n,null);if(s&&s.badges&&s.badges[key])got++});
+ return tot?Math.round(got/tot*100):(S.badges[key]?100:0)}
+function openBadge(f,sel){
+ const again=!!$("bov"),q=!!f.t,n=q?f.t.length:1,earned=k=>!!S.badges[bk(f,k)],tc=k=>q?k:4;
+ if(sel==null){sel=0;for(let k=0;k<n;k++)if(earned(k))sel=k}
+ const key=bk(f,sel),got=earned(sel),first=q?f.t.findIndex((x,k)=>!earned(k)):-1,
+  stage=h("div",{className:"badge-stage"}),ico=h("span",{className:"badge-ico"+(again?" still":"")});
+ ico.innerHTML=badgeSVG(tc(sel),120,f.i,!got);stage.append(ico);
+ const det=h("div",{className:"badge-detail",style:"--bc:"+TC[tc(sel)]},stage,h("h2",{},f.n+(q?" "+rn(f,sel):"")),h("p",{className:"muted"},f.d(q?f.t[sel]:0)),
+  h("p",{className:"small"},got?"First earned "+new Date(S.badges[key]).toLocaleString("en-GB",{hour12:true}):"🔒 Not earned yet"),
+  h("p",{className:"small muted"},pctEarned(key)+"% of players have earned this"));
+ if(q&&!got){const v=f.v(),tg=f.t[sel];det.append(h("div",{className:"bar",style:"height:10px;margin:10px 0 2px"},h("i",{style:"width:"+Math.min(100,v/tg*100)+"%"})),h("p",{className:"small muted"},Math.min(v,tg)+" / "+tg))}
+ if(q){const path=h("div",{className:"badge-path","aria-label":"Upgrade path"});
+  for(let k=0;k<n;k++){const b=h("button",{type:"button",className:"badge-step"+(k===sel?" current":"")+(earned(k)?"":" locked"),"aria-pressed":k===sel?"true":"false",
+    title:f.n+" "+rn(f,k)+": "+f.d(f.t[k]),on:()=>openBadge(f,k)});
+   b.insertAdjacentHTML("afterbegin",badgeSVG(k,40,f.i,false));b.append(h("span",{},rn(f,k)));path.append(b)}
+  det.append(path,h("p",{className:"small",style:"margin-top:14px"},first>=0?["Next: ",h("b",{},f.n+" "+rn(f,first))," · "+f.d(f.t[first])]:"Fully maxed out 🎉"))}
+ if(f.id==="grp"||f.id==="pdr"){const G=f.id==="grp"?GRP():PER(),kind=f.id==="grp"?"Group ":"Period ",key=x=>x.g||x.n,sg=G.find(x=>key(x)===selT[f.id]);
+  det.append(h("div",{className:"gtiles"+(f.id==="pdr"?" p9":"")},G.map(x=>h("button",{type:"button",className:"alt gt"+(x.ok?" got":"")+(key(x)===selT[f.id]?" on":""),title:kind+key(x),on:()=>{selT[f.id]=selT[f.id]===key(x)?null:key(x);openBadge(f,sel)}},key(x)))),
+   h("p",{className:"small muted",style:"margin-top:8px"},sg?kind+key(sg)+": "+(sg.all?sg.els.map(e=>(have(ELM[e])?"✓ ":"○ ")+e).join("  ")+" ("+sg.have+"/"+sg.all+")":"no elements in the game yet"):"Tap a "+kind.trim().toLowerCase()+" to see its elements"))}
+ modal(det)}
+
+// ===== SOUND =====
+let AC=null, mute=false;
+function tone(f,d,ty,v,s,f2){try{if(mute)return;AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
+ const t=AC.currentTime+(s||0),o=AC.createOscillator(),g=AC.createGain();o.type=ty||"sine";o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+ g.gain.setValueAtTime(v||.1,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const sClick=()=>tone(900,.05,"square",.04,0,300), sPop=i=>tone(380+i*40,.12,"sine",.14,0,760+i*60), sTick=f=>tone(f,.06,"triangle",.1),
+ sBig=t=>[1,1.25,1.5,2].forEach((m,i)=>tone(330*m*(1+t*.12),.55,"sine",.12,i*.09));
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("button"))sClick()});
+
+// ===== STATE =====
+let S=null, save=null, db=null, user=null, me=null, meth="dist", pk="flask", busy=false, skip=false, names={}, selChem=null, adm=false, ct="el";
+const $=id=>document.getElementById(id), sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const fresh=()=>({v:3,flasks:MAX,t:Date.now(),inv:{},xp:0,opened:0,friends:[],rc:[0,0,0,0,0,0,0],badges:{},trades:0});
+function h(t,p,...k){const e=document.createElement(t);for(const a in p||{})a==="on"?e.onclick=p[a]:a in e?e[a]=p[a]:e.setAttribute(a,p[a]);e.append(...k.flat().filter(x=>x!=null&&x!==false));return e}
+function norm(s,now){let n=s.flasks,t=s.t;if(n>=MAX){n=MAX;t=now}else{const g=Math.floor((now-t)/INT);if(g>0){n=Math.min(MAX,n+g);t=n>=MAX?now:t+g*INT}}return{...s,flasks:n,t}}
+function points(inv){let p=0;for(const k in inv){const n=inv[k];if(n>0&&ITM[k])p+=BASE[ITM[k][2]]*(1+0.1*Math.min(n-1,5))}
+ return Math.round(p)}
+async function persist(){
+  try{await save(S);if(db&&me)await db.doc("players/"+me).set({xp:S.xp,pts:points(S.inv),lvl:lvlOf(S.xp),opened:S.opened,inv:S.inv});$("status").textContent="Saved."}
+  catch(e){$("status").textContent="Could not save this time; progress kept for this session."}}
+async function init(){
+  // local login: no Claude services, so no db (friends / trading / leaderboard stay hidden)
+  user=null;db=null;me=null;const u=getUsers()[ACC.cur];adm=!!(u&&u.admin);
+  const sk="cg_save_"+ACC.cur;
+  S=LS.get(sk,null);if(!S||S.v!==3)S=fresh();
+  save=async s=>{if(!LS.set(sk,s))throw 0};
+  $("who").textContent=(u?u.name:ACC.cur);
+  $("pfp").textContent=((u?u.name:ACC.cur)[0]||"?").toUpperCase();$("lo").onclick=logout;$("pro").onclick=()=>showProfile(ACC.cur);$("who").onclick=()=>showProfile(ACC.cur);$("who").style.cursor="pointer";$("pfp").onclick=e=>{e.stopPropagation();$("amenu").hidden=!$("amenu").hidden};
+  S=norm(S,Date.now());S.friends=S.friends||[];S.rad=S.rad||{};S.pk=S.pk||{};for(const [a,b] of [["air","cryo"],["mine","mines"]])if(S.pk[a]){S.pk[b]=(S.pk[b]||0)+S.pk[a];delete S.pk[a]} /* old save keys */ S.rc=S.rc||[0,0,0,0,0,0,0];while(S.rc.length<7)S.rc.push(0);S.badges=S.badges||{};S.pk=S.pk||{};S.trades=S.trades||0;
+  const tabs=[["open","Experiments"],["dex","Collection"]];tabs.push(["trade","Trading"],["friends","Friends"]); // leaderboard stays hidden (needs a server)
+  tabs.forEach(([k,n])=>$("tabs").append(h("button",{className:"alt",id:"tb-"+k,on:()=>tab(k)},n)));socBadge();
+  if(adm)$("adm").append(h("button",{className:"alt",style:"padding:2px 8px",on:adminPanel},"🔧 Admin"));
+  $("mu").onclick=()=>{mute=!mute;$("mu").textContent=mute?"🔇":"🔊"};
+  tab("open",true);renderAll();setInterval(live,1000);startSocial();route()}
+const TABS=["open","dex","trade","friends","lb","profile"];
+function tab(k,keep){queueMicrotask(()=>{try{renderSide()}catch(e){}}); // show/hide the right panel for the new tab
+ if(!keep&&k!=="profile"&&/^#\/profile/.test(location.hash)){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}} // leaving a profile clears #/profile/..
+ TABS.forEach(x=>{$("t-"+x).hidden=x!==k;const b=$("tb-"+x);b&&b.classList.toggle("on",x===k)});
+ if(k==="trade")drawTrade();if(k==="friends")drawFriends();if(k==="lb")drawLb()}
+
+// ===== GACHA =====
+
+function roll(noC){const pick=L=>{const w=L.map(i=>+i[3].weight||1);let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let j=0;j<L.length;j++){r-=w[j];if(r<0)return L[j]}return L[0]}; // weighted by the Weight column (blank = 1)
+ if(Math.random()<ATOMP){const A=IT.filter(i=>i[2]===6);if(A.length)return pick(A)} // Atomic override: works in every pack
+ let L=IT.filter(i=>inPool(i,pk));
+ // 1) roll the rarity (only rarities that exist in this pack; on every 10th pull a Common roll becomes Uncommon), 2) pick an item of that rarity by weight
+ const has=[...new Set(L.map(i=>i[2]))];
+ let q=Math.random()*has.reduce((a,x)=>a+RATE[x],0),tier=has[0];for(const x of has){q-=RATE[x];if(q<0){tier=x;break}}
+ if(noC&&tier===0){const up=has.filter(x=>x>0).sort((a,b)=>a-b)[0];if(up!==undefined)tier=up} // every 10th pull: a rolled Common becomes Uncommon (nothing else changes)
+ return pick(L.filter(i=>i[2]===tier))}
+const ANIM={flask:"titr",cryo:"dist",oil:"reflux",mines:"dry",electrolysis:"titr"};
+async function anim(s){const a=ANIM[pk];s.className="stage a-"+a;s.textContent="";const sym={dist:"○",dry:"✦",titr:"💧",reflux:"↻"}[a];
+ s.append(h("div",{className:"f"},PACKS[pk].ic));
+ for(let i=0;i<14;i++){const e=h("s",{},sym);e.style.setProperty("--i",i);s.append(e)}
+ for(let i=0;i<6;i++){if(!skip)tone(300+i*60,.2,"sine",.05);await sleep(skip?0:300)}}
+// ===== IMAGES =====
+// Every card has an image box. Order of tries: the CSV "Image" column, then PubChem by name, by plain-text formula, by the album's version-1 name.
+// If nothing loads, the box just stays black.
+const ZOOM=2.7; // PubChem drawings only fill ~1/3 of their picture, so they are zoomed in. Change this one number to tune it (photos from the CSV are not zoomed)
+const PUB=x=>"https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"+encodeURIComponent(x)+"/PNG?image_size=";
+const IMG={}, IMGR={}, IQ=[]; let iBusy=0;
+const imgKey=i=>(i[3].image||"")+"|"+i[3].name+"|"+i[3].formula, hid=i=>i[3].obt&&!(S.inv[K(i)]>0); // hid = obtainable but not found yet -> never show its picture
+function imgOf(i){const k=imgKey(i);return IMG[k]||(IMG[k]=new Promise(res=>{IQ.push({i,k,res});pump()}))}
+// PubChem throttles bursts, so at most 4 pictures are looked up at the same time; the answer (picture or null) is remembered for the whole session
+function pump(){while(iBusy<4&&IQ.length){const {i,k,res}=IQ.shift(),r=i[3],c=[];iBusy++;
+  if(r.image)c.push({src:()=>r.image,zoom:false});
+  [...new Set([r.name,asciiF(r.formula),CH[i[0]].n])].filter(Boolean).forEach(q=>c.push({src:s=>PUB(q)+s,zoom:true}));
+  const fin=d=>{IMGR[k]=d;iBusy--;res(d);pump()};
+  (function next(n){if(n>=c.length)return fin(null);const im=new Image();im.onload=()=>fin(c[n]);im.onerror=()=>next(n+1);im.src=c[n].src("300x300")})(0)}}
+function imgBox(i,locked){const b=h("div",{className:"ib"});if(locked||!i)return b;
+ const show=d=>{if(!d)return;const im=h("img",{alt:"",src:d.src("300x300"),draggable:false});if(d.zoom)im.style.transform="scale("+ZOOM+")";else im.style.objectFit="cover";b.classList.add("ok");b.append(im)},k=imgKey(i);
+ if(k in IMGR){show(IMGR[k]);return b} // already looked up: no flicker when the page redraws
+ const go=()=>imgOf(i).then(show);
+ if("IntersectionObserver" in window){const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();go()}});o.observe(b)}else go(); // only look up pictures that are on screen
+ return b}
+// full-screen view of the unzoomed picture; click anywhere, the ✕ or Esc to close
+function showZoom(d,r){const z=h("div",{id:"zoom",on:()=>z.remove()}),im=h("img",{alt:r.name,src:d.src("large")});
+ if(d.zoom)im.style.background="#fff";im.onerror=()=>{im.onerror=null;im.src=d.src("300x300")};
+ z.append(im,h("div",{className:"cap"},r.formula+" · "+r.name+(d.zoom?" · structure from PubChem":"")),h("button",{className:"btn sm close","aria-label":"Close"},"✕"));document.body.append(z)}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const z=document.getElementById("zoom");if(z)z.remove()}});
+function card(i,count,nw,noSlot,alb,rad){const c=CH[i[0]],sp=isSp(i),fm=alb?c.f:i[3].formula; // alb = album button (shows the album name), otherwise the item's own formula (Fe²⁺, D₂O ...)
+ const d=h("div",{className:"chem r"+i[2]+(i[3].obt?"":" lock")+(sp?" sp"+({1:" aq",2:" gold",4:" lime"}[+i[3].special]||""):"")},h("div",{className:"tag"},h("span",{},TN[i[2]]),count?h("span",{className:"n"},"×"+count):null),
+  h("span",{className:FM(fm)},fm),imgBox(i,alb&&hid(i)),h("span",{className:NM(i[3].name)},i[3].name),h("span",{className:"stl"+(sp?({1:" aqt",2:" gtx",4:" lmt"}[+i[3].special]||" rb"):"")},(sp?SY(i)+" ":"")+STN[i[1]]));
+ {const rn=rad!=null?rad:count?(S.rad||{})[K(i)]||0:0;if(rn){d.classList.add("rad");d.append(h("span",{className:"radb"},(rn==="p"?"":"x"+rn+" ")+"radioactive"))}} // green animated "x1 radioactive" pill (count = how many of your copies are radioactive)
+ if(noSlot)return d;const sl=h("div",{className:"slot"});
+ if(nw)sl.append(h("span",{className:"nw"},"NEW"+(sp?" "+SY(i)+" "+STN[i[1]]:"")));
+ return h("div",{className:"cw"},d,sl)}
+async function run(n){
+  if(busy||!IT.some(i=>inPool(i,pk)))return;let s=norm(S,Date.now());n=Math.min(n,s.flasks+(s.extra||0));if(n<1)return;const useR=Math.min(n,s.flasks);busy=true;skip=false;
+  const now=Date.now(),was=s.flasks>=MAX,inv={...s.inv},res=[],rc=[...S.rc],rad={...(s.rad||{})};let xp=s.xp;
+  for(let i=0;i<n;i++){const it=roll(i%10===9),k=K(it),nw=!inv[k];inv[k]=(inv[k]||0)+1;rc[it[2]]++;const rd=Math.random()<RADP;if(rd)rad[k]=(rad[k]||0)+1;xp+=XPT[it[2]]+(nw?25:0);res.push({it,nw,rd})}
+  S={...s,flasks:s.flasks-useR,extra:(s.extra||0)-(n-useR),t:was&&useR>0?now:s.t,inv,rad,rc,xp,opened:(s.opened||0)+n,pk:{...(s.pk||{}),[pk]:((s.pk||{})[pk]||0)+n}};
+  for(let b=0;b+10<=n;b+=10){const bl=res.slice(b,b+10);if(bl.filter(x=>x.it[2]===0).length===9&&bl.filter(x=>x.it[2]===1).length===1)award("unl")}
+  renderAll();persist();
+  const ov=h("div",{id:"ov"}),st=h("div",{className:"stage"}),g=h("div",{className:"grid res"}),sk=h("button",{className:"alt",on:()=>{skip=true}},"Skip"),
+   cl=h("button",{disabled:true,on:()=>{ov.remove();document.body.classList.remove("ovo");busy=false;selItem=null;renderAll()}},"Collect");
+  ov.append(h("div",{className:"wrap"},h("div",{className:"sub",style:"text-align:center"},PACKS[pk].n),st,g,h("div",{className:"row",style:"justify-content:center;margin-top:14px"},sk,cl)));document.body.append(ov);document.body.classList.add("ovo");
+  await anim(st);st.remove();
+  // clicking a pulled card selects it (green) and opens the info panel; click again to unselect
+  const clk=(c,it)=>{c.style.cursor="pointer";c.onclick=()=>{const k=K(it);selChem=it[0];selItem=selItem===k?null:k;selAuto=false;ov.querySelectorAll(".selg").forEach(e=>e.classList.remove("selg"));if(selItem)c.firstChild.classList.add("selg");renderSide()}};
+  if(n>10){ // more than one page (10): no animation - everything is shown at once, rarest first, 10 per page
+   res.sort((a,b)=>b.it[2]-a.it[2]); // stable sort: same-rarity pulls keep their order
+   const G=[],gi={};res.forEach(x=>{const k=K(x.it);if(gi[k]===undefined){gi[k]=G.length;G.push({it:x.it,nw:false,n:0,r:0})}const e=G[gi[k]];e.n++;e.nw=e.nw||x.nw;if(x.rd)e.r++}); // identical pulls are merged: one card with a ×N tag
+   const P=10,pages=Math.ceil(G.length/P),cd=G.map(x=>{const c=card(x.it,x.n>1?x.n:0,x.nw,false,false,x.r?(x.n===1?"p":x.r):null);clk(c,x.it);return c});let pg=0;
+   const pb=h("div",{className:"row pager"}),
+    paint=()=>{g.textContent="";cd.slice(pg*P,(pg+1)*P).forEach((c,j)=>{c.firstChild.classList.toggle("selg",selItem===K(G[pg*P+j].it)&&!selAuto);g.append(c)})},
+    go=q=>{pg=Math.max(0,Math.min(pages-1,q));paint();draw();ov.scrollTo(0,0)},
+    draw=()=>{pb.textContent="";pb.append(h("button",{className:"alt",disabled:pg===0,on:()=>go(pg-1)},"‹ Prev"),
+     ...Array.from({length:pages},(_,q)=>{const b=h("button",{className:"alt"+(q===pg?" on":"")},""+(q+1));b.onclick=()=>go(q);return b}),
+     h("button",{className:"alt",disabled:pg===pages-1,on:()=>go(pg+1)},"Next ›"))};
+   paint();if(pages>1){draw();g.after(pb)}}
+  else for(let i=0;i<n;i++){const big=i%10===9;let ph=null;
+   if(big){ph=h("div",{className:"cw ph"},h("div",{className:"chem"},"?"));g.append(ph);ov.scrollTo(0,ov.scrollHeight);for(let j=0;j<9;j++){sTick(260+j*70);await sleep(skip?0:300-j*22)}await sleep(skip?0:250)}
+   else await sleep(skip?0:200);
+   const c=card(res[i].it,0,res[i].nw,false,false,res[i].rd?"p":null);c.classList.add("pp");if(big)c.classList.add("big");clk(c,res[i].it);
+   ph?ph.replaceWith(c):g.append(c);sPop(i%10);if(big||res[i].it[2]>=3)sBig(res[i].it[2]);if(i>=4)ov.scrollTo(0,ov.scrollHeight)}
+  sk.remove();cl.disabled=false}
+
+// ===== RENDER =====
+const ZS="H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og".split(" ");
+const Z=x=>ZS.indexOf(x)+1, STAR=()=>h("span",{className:"stt"},"★\uFE0E");
+const topOf=c=>stOf(c).filter(i=>S.inv[K(i)]>0).sort((a,b)=>b[2]-a[2])[0];
+const done=c=>{const x=stOb(c);return x.length>0&&x.every(i=>S.inv[K(i)]>0)}, allDone=ids=>{const x=ids.filter(c=>stOb(c).length);return x.length>0&&x.every(done)};
+const cbtn=c=>{const st=stOb(c),own=st.filter(i=>S.inv[K(i)]>0),first=own.length>0,f1=stOf(c)[0],isF=c.startsWith("fam:"),
+ // f1 = version 1 = the album's face: its rarity, aura, name and picture (never the best item you own). Nothing found yet -> "Undiscovered"
+ d=isF?(()=>{const a=first?+f1[3].special||0:0;return h("div",{className:"chem "+(first?"r"+f1[2]:"lock r0")+(a>0?" sp"+({1:" aq",2:" gold",4:" lime"}[a]||""):"")},h("div",{className:"tag"},h("span",{},first?TN[f1[2]]:"Undiscovered")),h("span",{className:FM(CH[c].f)},CH[c].f),imgBox(f1,!first||hid(f1)),h("span",{className:NM(FG[CH[c].grp]||"")},FG[CH[c].grp]||""),h("span",{className:"stl"},""))})()
+  :first||!st.length?card(f1,0,false,true,true):h("div",{className:"chem lock r0"},h("div",{className:"tag"},h("span",{},"Undiscovered")),h("span",{className:FM(CH[c].f)},CH[c].f),imgBox(f1,true),h("span",{className:NM(CH[c].n)},CH[c].n),h("span",{className:"stl"},"???"));
+ {const sl0=d.querySelector(".stl");if(sl0)sl0.textContent=""}{const full=st.length>0&&own.length===st.length,rd=st.filter(i=>((S.rad||{})[K(i)]||0)>0).length; // two separate counters: normal x/N (yellow when complete) and, once something is radioactive or the album is complete, a green ☢ x/N
+ d.querySelector(".tag").append(h("span",{className:"n",style:"display:flex;gap:6px"},h("span",{className:full?"gtx":""},!st.length?"–":own.length+"/"+st.length),st.length&&(full||rd)?h("span",{className:"lmt",title:"Radioactive copies collected"},"☢ "+rd+"/"+st.length):null))}
+ return h("button",{className:"cbx"+(selChem===c?(first?" sel":" selg0"):""),on:()=>pick(c)},d)};
+function renderAll(){
+  if(checkBadges())persist();
+  const l=lvlOf(S.xp),a=xpFor(l),b=xpFor(l+1);$("lvl").textContent="Lv "+l;$("xpt").textContent=S.xp+" / "+b+" XP";$("xpb").style.width=((S.xp-a)/(b-a)*100)+"%";
+  const m=$("meter");m.textContent="";for(let i=0;i<MAX;i++)m.append(h("div",{className:"fl"+(i<S.flasks?" on":"")},"🧪"));
+  $("count").textContent=S.flasks;$("ext").textContent=S.extra?" + "+S.extra+" extra":"";
+  const pp=$("packs");pp.textContent="";for(const k in PACKS){const f=IT.filter(i=>inPool(i,k));
+   pp.append(h("button",{className:"alt"+(k===pk?" on":"")+(f.length&&f.every(i=>S.inv[K(i)]>0)?" ydone":""),on:()=>{pk=k;renderAll()}},PACKS[k].n))}
+  $("mdesc").textContent=PACKS[pk].d;
+  const T=S.flasks+(S.extra||0);$("o1").disabled=busy||T<1;$("o10").disabled=busy||T<BULK;$("oAll").disabled=busy||T<2;$("oAll").textContent="Pull all ("+T+")";
+  // stats
+  const own=IT.filter(i=>S.inv[K(i)]>0).sort((x,y)=>y[2]-x[2]),dup=Object.values(S.inv).reduce((s,n)=>s+Math.max(0,n-1),0),pct=Math.round(own.length/IT.length*100);
+  const bg0=$("big");bg0.textContent="";bg0.append(h("div",{className:"bigbar"},h("i",{style:"width:"+pct+"%"}),h("span",{},own.length+" / "+IT.length+" collected · "+pct+"%")));
+  const st=$("stats");st.textContent="";[["Experiments",S.opened],["Points",points(S.inv)],["Radioactive collection",IT.filter(i=>((S.rad||{})[K(i)]||0)>0).length+" / "+IT.length],["Friends",S.friends.length],["Trades",S.trades||0]]
+   .forEach(([k,v])=>st.append(h("div",{},h("span",{className:"sub"},k),h("b",{},v))));
+  const rc=$("rc");rc.textContent="";S.rc.forEach((n,i)=>rc.append(h("span",{className:"r"+i,style:"color:var(--rc);font-size:.85rem;font-weight:600"},TN[i]+" "+n)));
+  const bg=$("badges");bg.textContent="";bg.append(h("div",{className:"grid bgs"},BADGES.map(f=>{const q=!!f.t,top=q?f.t.reduce((r,_,k)=>S.badges[bk(f,k)]?k:r,-1):(S.badges[bk(f,0)]?0:-1);
+   const b=h("button",{className:"bd bb"+(top>=0?" got":"")+(top>=(q?f.t.length-1:0)?" max":""),on:()=>openBadge(f)},h("span",{}),h("span",{},h("b",{},f.n+(q&&top>=0?" "+rn(f,top):"")),
+    h("span",{className:"sub"},q?(top>=f.t.length-1?"Maxed":Math.min(f.v(),f.t[top+1])+" / "+f.t[top+1]):(top>=0?"Unlocked":"Locked"))));
+   b.firstChild.innerHTML=badgeSVG(q?Math.max(top,0):4,44,f.i,top<0);return b})));
+  // collection
+  $("pts").textContent=points(S.inv);$("prog").textContent=own.length+" / "+IT.length+" ("+(own.length/IT.length*100).toFixed(1)+"%) found";
+  const cats=[["el","Elements"],["basic","Basics"],["salt","Salts"],["ab","Acids & Bases"],["org","Organic molecules"]];
+  const cts=$("cts");cts.textContent="";cats.forEach(([k,n])=>cts.append(h("button",{className:"alt"+(ct===k&&!SRCH&&!SQ.trim()?" on":"")+(allDone(Object.keys(CH).filter(c=>CH[c].cat===k))?" ydone":""),on:()=>{ct=k;SRCH=false;elOpen=false;SQ="";$("q").value="";renderAll()}},n)));
+  cts.append(h("button",{className:"alt"+(SRCH||SQ.trim()?" on":""),on:()=>{SRCH=true;renderAll();$("q").focus()}},"Search"));$("q").classList.toggle("qon",SRCH||!!SQ.trim());
+  const cc=$("cc");cc.textContent="";
+  if(SRCH||SQ.trim())cc.append(searchGrid()); /* clicking the search bar = blank search = everything */else if(ct==="el"){const ex=Object.keys(CH).filter(c=>CH[c].cat==="el"&&!CH[c].sym),g=h("div",{className:"ptg"});
+   PT.forEach(r=>r.split(" ").forEach(sym=>{if(sym===".")return g.append(h("div"));const c=ELM[sym];if(!c)return g.append(h("div",{className:"el d"},h("b",{},sym),h("small",{},Z(sym))));
+    const sts=stOb(c),o=sts.filter(i=>S.inv[K(i)]>0),top=topOf(c),f1=stOf(c)[0]; // tile colour = version 1's rarity
+    g.append(h("button",{className:"el"+(top?" have r"+f1[2]:sts.length?" open":" na")+(selChem===c?" sel":""),on:()=>pick(c)},
+     h("span",{className:"cr"},sts.length?(done(c)?STAR():o.length+"/"+sts.length):""),h("b",{},sym),h("small",{},Z(sym))))}));
+   cc.append(h("div",{className:"pt"},g),...(ex.length?[h("h2",{},"Ions & other forms"),h("div",{className:"grid"},ex.map(c=>cbtn(c)))]:[]))}
+  else if(ct==="salt")cc.append(h("div",{className:"grid"},[...SALTF.map(g=>cbtn("fam:"+g)),...Object.keys(CH).filter(c=>CH[c].cat==="salt"&&!CH[c].grp).map(c=>cbtn(c))]));
+  else if(ct==="org")cc.append(h("div",{className:"grid"},ORG.map(g=>cbtn("fam:"+g))));
+  else cc.append(h("div",{className:"grid"},Object.keys(CH).filter(c=>CH[c].cat===ct).map(c=>cbtn(c))));
+  const d=$("det");d.textContent="";
+  if(selChem){const sts=stOf(selChem),ob=stOb(selChem),o=ob.filter(i=>S.inv[K(i)]>0).length,full=ob.length>1&&o===ob.length,gr=h("div",{className:"grid",style:"margin-top:8px"});
+   sts.forEach(i=>{const n=S.inv[K(i)]||0;const w=itemCard(i),k=K(i);w.style.cursor="pointer";w.onclick=()=>{if(selAuto&&selItem===k)selAuto=false;else{selItem=selItem===k?null:k;selAuto=false}renderAll()};if(selItem===k&&!selAuto)w.firstChild.classList.add(S.inv[k]?"selg":"selgrey");gr.append(w)});
+   d.append(h("div",{className:"card",style:"margin:0;padding-right:40px"},h("div",{className:"row sp"},h("b",{},CH[selChem].f+" · "+CH[selChem].n),
+    h("span",{className:"sub"},o===ob.length&&ob.length?STAR():"",o===ob.length&&ob.length?h("b",{className:"gtx"},ob.length>1?" Album complete":" Complete"):ob.length?o+" / "+ob.length:"–")),gr),h("button",{className:"btn sm close",style:"top:8px;right:10px","aria-label":"Close",on:()=>{selChem=null;selItem=null;renderAll()}},"✕"))}
+  renderSide();live()}
+let SQ="",selItem=null,SRCH=false,selAuto=false,elOpen=false;
+const AW={H:1.008,He:4.002602,Li:6.94,Be:9.0121831,B:10.81,C:12.011,N:14.007,O:15.999,F:18.998403,Ne:20.1797,Na:22.98977,Mg:24.305,Al:26.981538,Si:28.085,P:30.973762,S:32.06,Cl:35.45,Ar:39.948,K:39.0983,Ca:40.078,Ti:47.867,Cr:51.9961,Mn:54.938044,Fe:55.845,Co:58.933194,Ni:58.6934,Cu:63.546,Zn:65.38,Ga:69.723,Br:79.904,Kr:83.798,Ag:107.8682,Sn:118.71,I:126.90447,Xe:131.293,Ba:137.327,Pt:195.084,Au:196.96657,Hg:200.592,Pb:207.2};
+// molecular weight from a formula like "CuSO₄" or "(CH₃)₂CO"; null = unknown element / bad formula (shown as N/A)
+const aw=k=>AWX[k]||AW[k];
+function mw(f){if(/[·•]/.test(f)){let sum=0;for(const p of f.split(/[·•]/)){const m=/^(\d+)(.*)$/.exec(p),v=mw(m?m[2]:p);if(v==null)return null;sum+=v*(m?+m[1]:1)}return sum}
+ const t=f.replace(/[₀-₉]/g,c=>"₀₁₂₃₄₅₆₇₈₉".indexOf(c)).match(/[A-Z][a-z]?|\d+|[(\[]|[)\]]/g);if(!t)return null;const st=[{}],add=(o,k,n)=>o[k]=(o[k]||0)+n,num=i=>/^\d+$/.test(t[i]||"");
+ for(let i=0;i<t.length;i++){const x=t[i];
+  if(x==="("||x==="[")st.push({});
+  else if(x===")"||x==="]"){const top=st.pop();if(!st.length)return null;const m=num(i+1)?+t[++i]:1;for(const k in top)add(st[st.length-1],k,top[k]*m)}
+  else if(num(i)||!aw(x))return null;
+  else add(st[st.length-1],x,num(i+1)?+t[++i]:1)}
+ return st.length===1?Object.entries(st[0]).reduce((a,[k,n])=>a+aw(k)*n,0):null}
+function renderSide(){const sd=$("side"),it=selItem&&ITM[selItem],ok=it&&selChem&&stOf(selChem).includes(it)&&(!$("t-dex").hidden||document.body.classList.contains("ovo")); /* the right panel only shows on the Collection tab (or over a pull screen) and comes back when you return */
+ sd.textContent="";sd.style.top=Math.max(0,$("top").getBoundingClientRect().bottom)+"px"; /* always starts below the header */
+$("det").classList.toggle("sidepad",!!ok);document.body.classList.toggle("sideopen",!!ok);if(!ok){elOpen=false;return}
+ const r=it[3],bad=v=>!v||/^[–—-]$/.test(v),na=v=>bad(v)?"–":v,w=mw(r.formula),sup=n=>n.replace(/\d/g,d=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[d]),isN=v=>/^[\d.]+$/.test(v||""),
+  temp=v=>bad(v)?"–":isN(v)?+(+v).toFixed(2)+" K ("+ +(v-273.15).toFixed(2)+" °C)":v+" K",unit=(v,u)=>bad(v)?"–":v+" "+u,
+  row=(k,v)=>h("div",{className:"row sp",style:"padding:7px 0;border-bottom:1px solid var(--line);gap:12px"},h("span",{className:"sub"},k),h("b",{style:"text-align:right"+(typeof v==="string"&&v.length>18?";font-size:.8em":"")},v)),
+  el=r.tab==="Elements",cfg=r["electron configuration"];
+ sd.className="r"+it[2];if(!el)elOpen=false;
+ if(it[3].obt&&!(S.inv[selItem]>0)){ // ---- undiscovered screen: rarity only once something in the album is found, everything else ???
+  const any=stOb(selChem).some(x=>S.inv[K(x)]>0);sd.className="r"+(any?it[2]:0);
+  sd.append(h("button",{className:"btn sm close","aria-label":"Close",on:()=>{selItem=null;renderAll()}},"✕"),
+   h("div",{className:"tg"},any?TN[it[2]]:"Undiscovered"),h("div",{className:"fbig"},"???"),h("div",{},"Undiscovered"),h("div",{className:"pic"}),
+   row("State","???"),row("Melting point","???"),row("Boiling point","???"),row("Molecular weight","???"),row("Density","???"));return}
+ sd.append(h("button",{className:"btn sm close","aria-label":"Close",on:()=>{selItem=null;renderAll()}},"✕"),
+  h("div",{className:"tg"},TN[it[2]]+(S.inv[selItem]?"  ×"+S.inv[selItem]:"")),h("div",{className:"fbig"},r.formula),h("div",{},r.name),
+  pic(it),
+  ...(el?[h("details",{open:elOpen,ontoggle:e=>{elOpen=e.target.open}},h("summary",{style:"cursor:pointer;padding:7px 0;font-weight:700;border-bottom:1px solid var(--line)"},"Element data"),row("Atomic number",na(r["atomic number"])),row("Group / Period",(isN(r.group)?"Group "+r.group:na(r.group))+", Period "+na(r.period)),row("Electron config",bad(cfg)?"–":cfg.replace(/([spdf])(\d+)/g,(m,a,n)=>a+sup(n))),row("Block",na(r.block)),
+   row("Atomic weight",na(r["atomic weight"])),row("Electronegativity",na(r.electronegativity)),row("Abundance in crust",na(r["abundance in crust"])))]:[]),
+  row("Standard state",STN[r.std]),...(it[1]!==r.std?[row("State",STN[it[1]])]:[]),row("Melting point",temp(r["melting point"])),row("Boiling point",temp(r["boiling point"])),
+  row("Molecular weight",w==null?"–":+w.toFixed(4)+" g/mol"),...(bad(r.density)?[]:[row("Density",r.density+" g cm⁻³")]),...(bad(r["specific heat capacity"])?[]:[row("Specific heat capacity",r["specific heat capacity"]+" J g⁻¹ K⁻¹")]),
+  h("h2",{},"Description"),h("div",{className:"sub"},na(r.description)))}
+const asciiF=f=>f.replace(/[₀-₉]/g,c=>"₀₁₂₃₄₅₆₇₈₉".indexOf(c)).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,c=>"⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c)).replace(/⁺/g,"+").replace(/⁻/g,"-").replace(/·/g,".");
+// Picture for the info panel: black box until a picture loads (see IMAGES above). PubChem drawings are zoomed in; click the picture for the full-size view.
+function pic(i){const r=i[3],box=h("div",{className:"pic"}),root=h("div",{},box),k=imgKey(i);
+ const fill=d=>{if(!d)return;const im=h("img",{alt:"Picture of "+r.name,src:d.src("large")});
+  im.onerror=()=>{im.onerror=null;im.src=d.src("300x300")};
+  if(d.zoom)im.style.transform="scale("+ZOOM+")";else im.style.objectFit="cover";
+  box.classList.add("ok");box.append(im);box.onclick=()=>showZoom(d,r);box.title="Click to enlarge";
+  if(d.zoom)root.append(h("div",{className:"sub",style:"font-size:.7rem;margin-bottom:8px"},"Structure from PubChem"))};
+ if(k in IMGR)fill(IMGR[k]);else imgOf(i).then(fill);
+ return root}
+const SY=i=>({s:"◆",l:"≈",g:"☁\uFE0E",aq:"≋"}[i[1]]||"?"),FM=f=>"fm"+(f.length>11?" xs":f.length>7?" sm":""),NM=n=>"nmz"+(n.length>20?" xs":n.length>14?" sm":"");
+const FG={"Alkanes":"C–C","Alkenes":"CH₂=CH₂","Alkynes":"HC≡CH","Arenes":"Ar–R","Alcohols":"R–OH","Ethers":"R–O–R","Haloalkanes":"R–X","Aldehydes":"R–CHO","Ketones":"R–CO–R","Carboxylic acids":"–COOH","Esters":"R–COO–R","Amines and amides":"R–NH₂ · R–CONH₂","Cycloalkanes":"CₙH₂ₙ ring","Heterocyclics":"Ring with N · O · S","Epoxides":"C–O–C ring","Polymers":"–(CH₂–CH₂)ₙ–","Chlorides":"Cl⁻","Carbonates":"CO₃²⁻","Sulfates":"SO₄²⁻","Nitrates":"NO₃⁻","Manganates":"MnO₄⁻","Bromides":"Br⁻","Iodides":"I⁻","Fluorides":"F⁻","Sulfides":"S²⁻","Phosphates":"PO₄³⁻","Nitrites":"NO₂⁻","Sulfites":"SO₃²⁻","Chromates":"CrO₄²⁻","Dichromates":"Cr₂O₇²⁻","Acetates":"CH₃COO⁻","Oxides":"O²⁻" /* text under a cation album */};
+function pick(c){selChem=selChem===c?null:c;const f=selChem&&stOf(selChem)[0];selItem=f?K(f):null;selAuto=!!f;renderAll()} // always version 1, even if it is still locked (then the undiscovered screen shows)
+const it0=i=>i[3].obt,itemCard=i=>{const n=S.inv[K(i)]||0;return n||!i[3].obt?card(i,n,false):h("div",{className:"cw"},h("div",{className:"chem lock r"+i[2]},h("div",{className:"tag"},h("span",{},TN[i[2]])),h("span",{className:"fm"},"???"),imgBox(i,true),h("span",{className:"stl"},"Undiscovered")),h("div",{className:"slot"}))};
+// subscripts become normal digits so "h2o" finds H₂O; each version (state) is its own result, drawn exactly like the bottom dock cards
+const nf=x=>x.replace(/[₀-₉]/g,c=>"₀₁₂₃₄₅₆₇₈₉".indexOf(c)).toLowerCase();
+// ===== shared list tools (collection search, trading lists, profile cards) =====
+const SORTS=[["rar","Rarity (high → low)"],["rarl","Rarity (low → high)"],["name","Name A–Z"],["namez","Name Z–A"],["dup","Most duplicates"]];
+const qHit=(i,q)=>!q||nf(i[3].formula).includes(q)||i[3].name.toLowerCase().includes(q)||[(STN[i[1]]||"").toLowerCase(),TN[i[2]].toLowerCase()].some(x=>x===q||(q.length>=3&&x.startsWith(q))); // name, formula, state ("gas") or rarity ("epic")
+function sortList(L,key,get){const g=get||(x=>x),nm=(a,b)=>g(a)[3].name.localeCompare(g(b)[3].name),cnt=x=>x.n||0;
+ L.sort(({rar:(a,b)=>g(b)[2]-g(a)[2]||nm(a,b),rarl:(a,b)=>g(a)[2]-g(b)[2]||nm(a,b),name:nm,namez:(a,b)=>nm(b,a),dup:(a,b)=>cnt(b)-cnt(a)||g(b)[2]-g(a)[2]||nm(a,b)})[key]||nm)}
+function mkPager(P,pages,total,redo){const go=q=>{P.pg=Math.max(0,Math.min(pages-1,q));redo()}; // « first · ‹ previous · next › · last »
+ return h("div",{className:"row pager"},h("button",{className:"alt",disabled:P.pg===0,title:"First page",on:()=>go(0)},"«"),h("button",{className:"alt",disabled:P.pg===0,on:()=>go(P.pg-1)},"‹"),
+  h("span",{className:"note"},"Page "+(P.pg+1)+" / "+pages+" · "+total+" items"),h("button",{className:"alt",disabled:P.pg>=pages-1,on:()=>go(P.pg+1)},"›"),h("button",{className:"alt",disabled:P.pg>=pages-1,title:"Last page",on:()=>go(pages-1)},"»"))}
+function filterBar(P,redo){const chk=(k,n)=>h("label",{className:"note",style:"display:flex;gap:4px;align-items:center"},h("input",{type:"checkbox",checked:!!P[k],onchange:e=>{P[k]=e.target.checked;P.pg=0;redo()}}),n);
+ return [h("select",{onchange:e=>{P.sort=e.target.value;P.pg=0;redo()}},SORTS.map(([v,n])=>h("option",{value:v,selected:P.sort===v},n))),chk("dup","Duplicates only"),chk("nor","Normal only"),chk("rad","Radioactive only")]}
+const SQV={sort:"rar",dup:false,nor:false,rad:false,pg:0,q:null}; // state of the Search view
+function searchGrid(){const q=nf(SQ.trim()),rn=i=>(S.rad||{})[K(i)]||0,cn=i=>S.inv[K(i)]||0;if(SQV.q!==q){SQV.q=q;SQV.pg=0}
+ const L=ALL.filter(i=>(cn(i)>0||!i[3].obt)&&qHit(i,q)&&(!SQV.dup||cn(i)>1)&&(!SQV.nor||cn(i)-rn(i)>0)&&(!SQV.rad||rn(i)>0)).map(i=>({it:i,n:cn(i),r:rn(i)}));sortList(L,SQV.sort,x=>x.it);
+ const PER=25,pages=Math.max(1,Math.ceil(L.length/PER));SQV.pg=Math.min(SQV.pg,pages-1);
+ return h("div",{},h("div",{className:"row",style:"margin-bottom:8px"},h("span",{className:"note"},"Sort by"),...filterBar(SQV,renderAll),h("span",{className:"note"},L.length+" results")),
+  L.length?h("div",{className:"grid"},L.slice(SQV.pg*PER,(SQV.pg+1)*PER).map(({it:i})=>{const w=itemCard(i);w.style.cursor="pointer";if(selItem===K(i)&&!selAuto)w.firstChild.classList.add(i[3].obt?"selg":"selgrey");w.onclick=()=>{selChem=i[0];selItem=selItem===K(i)?null:K(i);selAuto=false;renderAll()};return w})):h("div",{className:"note"},"No matches."),
+  L.length>PER?mkPager(SQV,pages,L.length,renderAll):null)}
+$("q").oninput=e=>{SQ=e.target.value;SRCH=true;renderAll()};$("q").onfocus=()=>{if(!SRCH){SRCH=true;renderAll()}};
+function live(){const now=Date.now(),n=norm(S,now);if(n.flasks!==S.flasks){S=n;renderAll();persist();return}
+ if(S.flasks>=MAX){$("timer").textContent="Storage full";return}
+ const s=Math.ceil(Math.max(0,S.t+INT-now)/1000);$("timer").textContent="Next flask in "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+$("o1").onclick=()=>run(1);$("o10").onclick=()=>run(BULK);$("oAll").onclick=()=>run(S.flasks+(S.extra||0));
+
+
+// ===== PROFILE: #/profile/<username> (e.g. chem-gacha.html#/profile/dummy) =====
+// Shows any local account: name, level, stats, badges and its cards (same search / sort / filter as the trading lists, read-only).
+let PROF="";const PVP={q:"",sort:"rar",dup:false,nor:false,rad:false,pg:0};
+function showProfile(u){location.hash="#/profile/"+encodeURIComponent(u)}
+function route(){if(!ACC.cur||!S)return;const m=location.hash.match(/^#\/profile\/(.+)$/);
+ if(m){const u=decodeURIComponent(m[1]);if(PROF!==u){PROF=u;Object.assign(PVP,{q:"",sort:"rar",dup:false,nor:false,rad:false,pg:0})}tab("profile");$("t-profile").textContent="Loading…";Promise.all([loadSave(u),loadUsers()]).then(()=>{if(PROF===u&&!$("t-profile").hidden)drawProfile(u)}).catch(e=>{netErr(e);drawProfile(u)})}
+ else if(!$("t-profile").hidden)tab("open")}
+window.addEventListener("hashchange",route);
+function badgeGrid(click,earnedOnly){ // same buttons as the Experiments tab; uses whatever S is right now
+ return h("div",{className:"grid bgs"},BADGES.map(f=>{const q=!!f.t,top=q?f.t.reduce((r,_,k)=>S.badges[bk(f,k)]?k:r,-1):(S.badges[bk(f,0)]?0:-1);if(earnedOnly&&top<0)return null;
+  const b=h("button",{className:"bd bb"+(top>=0?" got":"")+(top>=(q?f.t.length-1:0)?" max":""),on:()=>click&&openBadge(f)},h("span",{}),h("span",{},h("b",{},f.n+(q&&top>=0?" "+rn(f,top):"")),
+   h("span",{className:"sub"},q?(top>=f.t.length-1?"Maxed":Math.min(f.v(),f.t[top+1])+" / "+f.t[top+1]):(top>=0?"Unlocked":"Locked"))));
+  b.firstChild.innerHTML=badgeSVG(q?Math.max(top,0):4,44,f.i,top<0);return b}))}
+function drawProfile(u){const root=$("t-profile");root.textContent="";const us=getUsers(),o=SOC.saveOf(u),
+ back=h("button",{className:"alt",on:()=>{try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}tab("open")}},"‹ Back");
+ if(!us[u]||!o){root.append(h("div",{className:"card"},back,h("p",{},"There is no player called “"+u+"”.")));return}
+ o.inv=o.inv||{};o.badges=o.badges||{};
+ const l=lvlOf(o.xp||0),a=xpFor(l),b=xpFor(l+1),own=IT.filter(i=>(o.inv[K(i)]||0)>0),sum=x=>Object.values(x||{}).reduce((p,q)=>p+q,0),
+  stat=(n,v)=>h("div",{className:"card",style:"margin:0;padding:10px"},h("div",{className:"sub"},n),h("b",{style:"font-size:1.1rem"},""+v)),
+  tiers=TN.slice(0,7).map((n,t)=>[n,own.filter(i=>i[2]===t).length,IT.filter(i=>i[2]===t).length,t]).filter(x=>x[2]>0);
+ let bg;const keep=S;S=o;try{bg=badgeGrid(false,true)}finally{S=keep} // badge progress is computed from the profile's save, then S is put back
+ root.append(
+  h("div",{className:"card"},h("div",{className:"row sp"},back,u===ACC.cur?h("span",{className:"sub"},"This is you"):null),
+   h("div",{className:"row",style:"gap:14px;margin-top:8px;flex-wrap:nowrap"},h("div",{className:"pfp",style:"width:64px;height:64px;font-size:1.7rem;display:grid;place-items:center;flex:none;border:1px solid var(--line);border-radius:50%;background:var(--card)"},(us[u].name||u)[0].toUpperCase()),
+    h("div",{style:"flex:1"},h("h2",{style:"margin:0"},us[u].name||u),h("div",{className:"row sp"},h("b",{},"Lv "+l),h("span",{className:"sub"},(o.xp||0)+" / "+b+" XP")),h("div",{className:"bar"},h("i",{style:"width:"+(((o.xp||0)-a)/(b-a)*100)+"%"}))))),
+  h("h2",{},"Stats"),
+  h("div",{className:"grid",style:"grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px"},
+   stat("Collection points",points(o.inv)),stat("Collection",own.length+" / "+IT.length+" ("+(own.length/IT.length*100).toFixed(1)+"%)"),stat("Radioactive collection","☢ "+IT.filter(i=>((o.rad||{})[K(i)]||0)>0).length+" / "+IT.length+" ("+(IT.filter(i=>((o.rad||{})[K(i)]||0)>0).length/IT.length*100).toFixed(1)+"%)"),stat("Cards owned",sum(o.inv)),
+   stat("Experiments run",o.opened||0),stat("Trades",o.trades||0),stat("Friends",(o.friends||[]).length),stat("Joined",us[u].created?new Date(us[u].created).toLocaleDateString("en-GB"):"–")),
+  h("div",{className:"row",style:"margin-top:8px"},tiers.map(([n,x,y,t])=>h("span",{className:"r"+t,style:"color:var(--rc);font-weight:600"},n+" "+x+"/"+y))),
+  h("h2",{},"Badges"),bg.children.length?bg:h("div",{className:"note"},"No badges yet."),
+  h("h2",{},"Cards"),invPicker(o,(us[u].name||u)+"’s cards",{},()=>{},PVP,true))}
+
+// ===== SOCIAL: FRIENDS + TRADING =====
+// Everything social goes through SOC. It keeps requests in THIS browser's localStorage ("cg_soc"), so every account on the same device can friend and trade.
+// For real online play only SOC has to be rewritten to talk to a server (and the item swap in acceptTrade must then happen on the server).
+// In an offer, "abc" = normal copies of item abc and "abc*" = its radioactive copies. S.inv[k] counts ALL copies, S.rad[k] says how many of them are radioactive.
+const isR=k=>k.endsWith("*"), baseK=k=>isR(k)?k.slice(0,-1):k, uname=u=>{const x=getUsers()[u];return x?x.name:u};
+const ownN=(s,k)=>{const r=(s.rad&&s.rad[baseK(k)])||0;return isR(k)?r:(s.inv[baseK(k)]||0)-r}; // how many copies of that kind this save owns
+const sumTxt=o=>Object.entries(o||{}).filter(e=>ITM[baseK(e[0])]).map(([k,q])=>lab(ITM[baseK(k)])+(isR(k)?" ☢":"")+" ×"+q).join(", ")||"nothing";
+// Trades use ESCROW so every player only ever writes their OWN save:
+//   send   -> the offered items leave the sender's save at once and wait inside the request
+//   accept -> the receiver pays what was asked and gets the offered items; the request becomes "accepted"
+//   claim  -> the sender's game sees "accepted" and adds what they asked for; "declined"/"cancelled" -> the offered items come back
+// Friends are simply the accepted friend requests. (Dev build: nothing stops a determined cheater, see README.)
+const fixReq=r=>{r.give=r.give||{};r.want=r.want||{};return r}; // the database drops empty objects
+const REQ={};let REQSIG=""; // my requests (sent + received), refreshed from the database every 10 s
+function mv(s,o,sg){s.rad=s.rad||{};for(const k in o){const b=baseK(k),q=o[k]*sg;s.inv[b]=(s.inv[b]||0)+q;if(isR(k))s.rad[b]=(s.rad[b]||0)+q;if(s.inv[b]<=0)delete s.inv[b];if(s.rad[b]<=0)delete s.rad[b]}}
+const SOC={
+ saveOf:u=>u===ACC.cur?S:(MEM.saves[u]||null),
+ mine:()=>Object.values(REQ).sort((a,b)=>(b.at||0)-(a.at||0)),
+ async add(r){const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6),q={id,status:"pending",at:Date.now(),...r};await DB.set("reqs/"+id,q);REQ[id]=q;if(q.to==="dummy")await dummyReply(q);return q},
+ async patch(id,p){await DB.patch("reqs/"+id,p);if(REQ[id])Object.assign(REQ[id],p)},
+ async refresh(){ // download my requests, pay out finished trades, rebuild the friend list; returns true if anything changed
+  const [a,b]=await Promise.all([DB.query("reqs","from",ACC.cur),DB.query("reqs","to",ACC.cur)]);
+  for(const k in REQ)delete REQ[k];Object.assign(REQ,a||{},b||{});Object.values(REQ).forEach(fixReq);await claimAll();
+  const fr=[...new Set(Object.values(REQ).filter(r=>r.kind==="friend"&&r.status==="accepted").map(r=>r.from===ACC.cur?r.to:r.from))].sort();
+  if(JSON.stringify(fr)!==JSON.stringify([...S.friends].sort())){S.friends=fr;await persist()}
+  const sig=JSON.stringify(Object.values(REQ).map(r=>[r.id,r.status,!!r.claimed,!!r.refunded])),ch=sig!==REQSIG;REQSIG=sig;socBadge();return ch}};
+const TABID=Math.random().toString(36).slice(2);
+async function claimMark(r,flag){await DB.patch("reqs/"+r.id,{[flag+"By"]:TABID});const f=await DB.get("reqs/"+r.id); // make sure only one tab/device pays out
+ if(f&&f[flag+"By"]===TABID&&!f[flag]){await DB.patch("reqs/"+r.id,{[flag]:true});r[flag]=true;return true}return false}
+async function claimAll(){let changed=false;
+ for(const r of Object.values(REQ)){if(r.from!==ACC.cur||r.kind!=="trade")continue;
+  if(r.status==="accepted"&&!r.claimed){if(await claimMark(r,"claimed")){mv(S,r.want,1);S.trades=(S.trades||0)+1;changed=true}}
+  else if((r.status==="declined"||r.status==="cancelled")&&!r.refunded){if(await claimMark(r,"refunded")){mv(S,r.give,1);changed=true}}}
+ if(changed){await persist();renderAll()}}
+async function closeReq(r,status){const f=await DB.get("reqs/"+r.id);if(!f||f.status!=="pending")return false;await SOC.patch(r.id,{status,done:Date.now()});return true}
+async function acceptTrade(r){const f=await DB.get("reqs/"+r.id);if(!f||f.status!=="pending")return "This request is no longer pending.";fixReq(f);
+ if(!Object.keys(f.want).every(k=>ownN(S,k)>=f.want[k]))return "You no longer have the items they asked for.";
+ await SOC.patch(r.id,{status:"accepted",done:Date.now()});mv(S,f.want,-1);mv(S,f.give,1);S.trades=(S.trades||0)+1;await persist();return ""}
+async function acceptFriend(r){await closeReq(r,"accepted")}
+async function removeFriend(f){for(const r of Object.values(REQ))if(r.kind==="friend"&&r.status==="accepted"&&((r.from===ACC.cur&&r.to===f)||(r.to===ACC.cur&&r.from===f)))await SOC.patch(r.id,{status:"removed",done:Date.now()});await SOC.refresh()}
+// "dummy" is a test account without a player: whoever sends it a request answers for it right away
+async function dummyReply(q){const done=Date.now();if(q.kind==="friend"){await SOC.patch(q.id,{status:"accepted",done});return}
+ const D=fixSave((await DB.get("saves/dummy"))||fresh());
+ if(!Object.keys(q.want).every(k=>ownN(D,k)>=q.want[k])){await SOC.patch(q.id,{status:"declined",done});return}
+ mv(D,q.want,-1);mv(D,q.give,1);D.trades=(D.trades||0)+1;MEM.saves.dummy=D;await DB.set("saves/dummy",D);await SOC.patch(q.id,{status:"accepted",done})}
+function socBadge(){const R=SOC.mine().filter(r=>r.to===ACC.cur&&r.status==="pending");[["trade","Trading","trade"],["friends","Friends","friend"]].forEach(([k,n,kind])=>{const b=$("tb-"+k),c=R.filter(r=>r.kind===kind).length;if(b)b.textContent=n+(c?" ("+c+")":"")})}
+function startSocial(){SOC.refresh().then(()=>{renderAll();socBadge()}).catch(netErr);
+ setInterval(async()=>{try{if(await SOC.refresh()){renderAll();if(!$("t-trade").hidden)drawTrade();if(!$("t-friends").hidden)drawFriends()}}catch(e){netErr(e)}},10000)}
+
+// ----- shared mailbox (friend requests AND trade offers): Inbox = waiting for you, Outbox = waiting for them, Log = everything finished -----
+let MBT="in";
+function mailbox(redo){const R=SOC.mine(),me=ACC.cur,
+  L={in:R.filter(r=>r.to===me&&r.status==="pending"),out:R.filter(r=>r.from===me&&r.status==="pending"),log:R.filter(r=>r.status!=="pending").sort((a,b)=>(b.done||b.at)-(a.done||a.at))},
+  root=h("div",{className:"card"}),tb=h("div",{className:"row"}),after=async()=>{try{await SOC.refresh()}catch(e){netErr(e)}renderAll();redo()};
+ [["in","Inbox"],["out","Outbox"],["log","Log"]].forEach(([k,n])=>tb.append(h("button",{className:"alt"+(MBT===k?" on":""),on:()=>{MBT=k;redo()}},n+" ("+L[k].length+")")));
+ root.append(tb);
+ L[MBT].forEach(r=>{const inc=r.to===me,who=uname(inc?r.from:r.to),tr=r.kind==="trade",
+  d=h("div",{className:"card",style:"margin:8px 0 0"},h("div",{className:"row sp"},
+   h("b",{},(tr?"🔄 ":"🤝 ")+(tr?(inc?who+" → you":"you → "+who):(inc?who+" sent you a friend request":"Friend request to "+who))),
+   h("span",{className:"sub",style:r.status==="accepted"?"color:#a6ff2e":""},r.status+" · "+new Date(r.done||r.at).toLocaleString())));
+  if(tr)d.append(h("div",{className:"sub"},(inc?who+" gives: ":"You give: ")+sumTxt(r.give)),h("div",{className:"sub"},(inc?who+" wants: ":"You get: ")+sumTxt(r.want)));
+  if(r.msg)d.append(h("div",{},"“"+r.msg+"”"));
+  if(r.status==="pending"){const bt=h("div",{className:"row",style:"margin-top:6px"});
+   if(inc){const can=!tr||Object.keys(r.want).every(k=>ownN(S,k)>=r.want[k]);
+    bt.append(h("button",{disabled:!can,on:async e=>{e.target.disabled=true;try{if(tr){const er=await acceptTrade(r);if(er)alert(er)}else await acceptFriend(r)}catch(x){netErr(x)}await after()}},can?"Accept":"Items missing"),
+     h("button",{className:"alt",on:async()=>{try{await closeReq(r,"declined")}catch(x){netErr(x)}await after()}},"Decline"))}
+   else bt.append(h("button",{className:"alt",on:async()=>{try{await closeReq(r,"cancelled")}catch(x){netErr(x)}await after()}},"Cancel"));
+   d.append(bt)}
+  root.append(d)});
+ if(!L[MBT].length)root.append(h("div",{className:"note",style:"margin-top:8px"},"Nothing here."));return root}
+
+// ----- friends tab -----
+function drawFriends(){const root=$("t-friends");root.textContent="";
+ loadUsers().then(()=>{const n=Object.keys(MEM.users).length;if(n!==drawFriends.n){drawFriends.n=n;if(!$("t-friends").hidden)drawFriends()}}).catch(netErr); // new players appear in the list
+ const pend=SOC.mine().filter(r=>r.kind==="friend"&&r.status==="pending"),out=h("div",{className:"row",style:"margin-top:8px"}),
+  q=h("input",{placeholder:"Find a player…",style:"width:100%",oninput:()=>fill()}),
+  fill=()=>{out.textContent="";const s=q.value.trim().toLowerCase();
+   Object.keys(getUsers()).filter(u=>u!==ACC.cur&&!S.friends.includes(u)&&uname(u).toLowerCase().includes(s)&&!pend.some(r=>r.from===u||r.to===u)).slice(0,30)
+    .forEach(u=>out.append(h("button",{className:"alt",on:async()=>{try{await SOC.add({kind:"friend",from:ACC.cur,to:u});await SOC.refresh()}catch(e){netErr(e)}drawFriends();renderAll()}},"＋ "+uname(u))));
+   if(!out.firstChild)out.append(h("span",{className:"note"},"No players to add."))},
+  fl=h("div",{className:"row",style:"margin-top:8px"});
+ S.friends.forEach(f=>fl.append(h("span",{className:"row",style:"gap:2px"},h("button",{className:"alt",title:"View profile",on:()=>showProfile(f)},"🤝 "+uname(f)),
+  h("button",{className:"alt",title:"Remove friend",on:async()=>{if(!confirm("Remove "+uname(f)+" from your friends?"))return;try{await removeFriend(f)}catch(e){netErr(e)}drawFriends();renderAll()}},"✕"))));
+ if(!S.friends.length)fl.append(h("span",{className:"note"},"No friends yet."));
+ fill();root.append(h("div",{className:"card"},h("b",{},"Add a friend"),h("div",{style:"margin-top:6px"},q),out,h("h2",{},"Your friends"),fl),mailbox(drawFriends))}
+
+// ----- trading tab -----
+const TRD={to:"",give:{},want:{},msg:""}, TVP={me:{q:"",sort:"rar",dup:false,nor:false,rad:false,pg:0},them:{q:"",sort:"rar",dup:false,nor:false,rad:false,pg:0}}; // TVP = search/sort/filter/page state of the two inventory lists
+// One inventory list: search, sort (default rarity), "duplicates only", "radioactive only", pages. Click a small card to add one more copy to the offer, − / + to change the amount.
+function invPicker(owner,title,sel,onSel,P,ro){ // ro = read-only (profile page). ONE card per item: ×n = all copies, pill = how many are radioactive
+ const root=h("div",{className:"card",style:"margin:0"}),list=h("div"),
+  qi=h("input",{placeholder:"Search name, formula, rarity, state…",value:P.q,style:"flex:1;min-width:140px",oninput:e=>{P.q=e.target.value;P.pg=0;draw()}});
+ root.append(h("b",{},title),h("div",{className:"row",style:"margin:6px 0"},qi),h("div",{className:"row"},...filterBar(P,draw)),list);
+ function draw(){const s=nf(P.q.trim()),E=[];
+  for(const k in owner.inv){const it=ITM[k],n=owner.inv[k]||0;if(!it||n<=0)continue;E.push({key:k,it,n,r:Math.min(n,(owner.rad&&owner.rad[k])||0)})}
+  const L=E.filter(e=>qHit(e.it,s)&&(!P.dup||e.n>1)&&(!P.nor||e.n-e.r>0)&&(!P.rad||e.r>0));sortList(L,P.sort,e=>e.it);
+  const PER=ro?24:12,pages=Math.max(1,Math.ceil(L.length/PER));P.pg=Math.min(P.pg,pages-1);list.textContent="";
+  const g=h("div",{className:"grid mini"});
+  L.slice(P.pg*PER,(P.pg+1)*PER).forEach(e=>{const nn=e.n-e.r,cn=sel[e.key]||0,cr=sel[e.key+"*"]||0,c=card(e.it,e.n,false,true,false,e.r),
+    set=(key,v,max)=>{v=Math.max(0,Math.min(max,v));if(v)sel[key]=v;else delete sel[key];onSel();draw()},
+    ctl=(label,key,cur,max)=>h("div",{className:"qty"},label,h("button",{className:"alt",on:()=>set(key,cur-1,max)},"−"),h("span",{},cur+"/"+max),h("button",{className:"alt",on:()=>set(key,cur+1,max)},"+"));
+   if(!ro){c.style.cursor="pointer";if(cn+cr)c.classList.add("selg");c.onclick=()=>{if(cn<nn)set(e.key,cn+1,nn);else if(cr<e.r)set(e.key+"*",cr+1,e.r)}} // click = +1 normal copy (then radioactive ones)
+   g.append(h("div",{className:"tcell"},c,ro||!nn?null:ctl("",e.key,cn,nn),ro||!e.r?null:ctl("☢ ",e.key+"*",cr,e.r)))});
+  list.append(L.length?g:h("div",{className:"note"},"Nothing matches."),L.length>PER?mkPager(P,pages,L.length,draw):h("div",{className:"note"},L.length+" items"))}
+ draw();return root}
+function drawTrade(){const root=$("t-trade");root.textContent="";
+ if(!S.friends.includes(TRD.to)){TRD.to="";TRD.give={};TRD.want={}}
+ if(!S.friends.length){root.append(h("div",{className:"card"},h("b",{},"Trading"),h("div",{className:"note"},"Add a friend in the Friends tab first.")),mailbox(drawTrade));return}
+ const reload=async()=>{try{await loadSave(TRD.to)}catch(x){netErr(x)}drawTrade()},
+  sel=h("select",{onchange:async e=>{TRD.to=e.target.value;TRD.give={};TRD.want={};TVP.them.pg=0;if(TRD.to)try{await loadSave(TRD.to)}catch(x){netErr(x)}drawTrade()}},h("option",{value:""},"Choose a friend…"),S.friends.map(f=>h("option",{value:f,selected:f===TRD.to},uname(f)))),
+  box=h("div",{className:"card"},h("div",{className:"row"},h("b",{},"New trade with"),sel,TRD.to?h("button",{className:"alt",on:()=>showProfile(TRD.to)},"View profile"):null,TRD.to?h("button",{className:"alt",title:"Reload their inventory",on:reload},"↻"):null)),
+  T=TRD.to&&SOC.saveOf(TRD.to);
+ if(TRD.to&&!T){box.append(h("div",{className:"note"},"Loading "+uname(TRD.to)+"’s inventory…"));loadSave(TRD.to).then(()=>drawTrade()).catch(netErr)}
+ if(T){const sm=h("div",{className:"sub",style:"margin:8px 0"}),
+   msg=h("input",{placeholder:"Message (optional)",value:TRD.msg,style:"width:100%",oninput:e=>TRD.msg=e.target.value}),
+   send=h("button",{on:async()=>{send.disabled=true;const give={...TRD.give},want={...TRD.want};let er="";
+     if(!Object.keys(give).every(k=>ownN(S,k)>=give[k]))er="You no longer have those items.";
+     else{mv(S,give,-1);await persist();try{await SOC.add({kind:"trade",from:ACC.cur,to:TRD.to,give,want,msg:TRD.msg.slice(0,200)})}catch(x){mv(S,give,1);await persist();er="Couldn't send the offer (database unreachable)."}}
+     if(er){alert(er);send.disabled=false;return}
+     TRD.give={};TRD.want={};TRD.msg="";try{await SOC.refresh()}catch(x){netErr(x)}renderAll();drawTrade()},title:"The items you offer are held in escrow until they answer"},"Send offer"),
+   upd=()=>{sm.textContent="You give: "+sumTxt(TRD.give)+"   ·   You get: "+sumTxt(TRD.want);send.disabled=!Object.keys(TRD.give).length&&!Object.keys(TRD.want).length};
+  box.append(h("div",{className:"tgrid",style:"margin-top:8px"},invPicker(S,"Your inventory · click to offer",TRD.give,upd,TVP.me),invPicker(T,uname(TRD.to)+"'s inventory · click to request",TRD.want,upd,TVP.them)),sm,msg,
+   h("div",{className:"row",style:"margin-top:8px"},send,h("button",{className:"alt",on:()=>{TRD.give={};TRD.want={};drawTrade()}},"Clear")));upd()}
+ root.append(box,mailbox(drawTrade))}
+
+// ===== LEADERBOARD =====
+let lb="xp",fOnly=false;
+async function drawLb(){const root=$("t-lb");root.textContent="Loading…";
+ try{const rows=(await db.collection("players").orderBy(lb==="xp"?"xp":"pts","desc").limit(50).get()).docs.map(d=>({id:d.id,...d.data()})),N=await nm(rows.map(r=>r.id));root.textContent="";
+  const view=rows.filter(r=>!fOnly||r.id===me||S.friends.includes(r.id));
+  const tb=h("table",{},h("tr",{},h("th",{},"#"),h("th",{},"Player"),h("th",{},"Lvl"),h("th",{},lb==="xp"?"XP":"Points")));
+  view.forEach((r,i)=>tb.append(h("tr",{},h("td",{},i+1),h("td",{},N(r.id)+(r.id===me?" (you)":"")),h("td",{},r.lvl||1),h("td",{},lb==="xp"?r.xp:r.pts))));
+  root.append(h("div",{className:"card"},h("div",{className:"row sp"},h("b",{},"Leaderboard"),h("div",{className:"row"},
+   h("button",{className:"alt"+(lb==="xp"?" on":""),on:()=>{lb="xp";drawLb()}},"XP"),h("button",{className:"alt"+(lb==="pts"?" on":""),on:()=>{lb="pts";drawLb()}},"Collection"),
+   h("button",{className:"alt"+(fOnly?" on":""),on:()=>{fOnly=!fOnly;drawLb()}},"Friends only"))),tb))
+ }catch(e){root.textContent="Could not load the leaderboard."}}
+// ===== LOGIN (local, browser-only) =====
+const ACC={cur:null};
+// ===== DATABASE LAYER =====
+// ONLINE: set dbUrl in config.js to your Firebase Realtime Database URL -> accounts, saves, friend requests and trades are shared by everyone.
+// LOCAL (dbUrl empty): the very same calls, stored in this browser's localStorage ("cg_db"), so you can develop without a server.
+// Data layout:  users/<name>  saves/<name>  reqs/<id>
+const CFG=window.CHEM_CONFIG||{},ONLINE=!!CFG.dbUrl;
+const esc=k=>k.replace(/%/g,"%25").replace(/[.$#\[\]\/]/g,c=>"%"+c.charCodeAt(0).toString(16).toUpperCase()),unesc=k=>k.replace(/%(25|2E|24|23|5B|5D|2F)/g,(m,x)=>String.fromCharCode(parseInt(x,16))); // Firebase keys may not contain . $ # [ ] /
+const mapKeys=(v,f)=>Array.isArray(v)?v.map(x=>mapKeys(x,f)):v&&typeof v==="object"?Object.fromEntries(Object.entries(v).map(([k,x])=>[f(k),mapKeys(x,f)])):v;
+const DB=ONLINE?{
+ base:CFG.dbUrl.replace(/\/+$/,""),
+ async req(method,path,body,qs){const js=body===undefined?undefined:JSON.stringify(mapKeys(body,esc)),
+  r=await fetch(this.base+"/"+path+".json"+(qs||""),{method,body:js,keepalive:!!js&&js.length<60000});
+  if(!r.ok)throw new Error(method+" "+path+" -> "+r.status);const j=await r.json();return j===null?null:mapKeys(j,unesc)},
+ get(p){return this.req("GET",p)},set(p,v){return this.req("PUT",p,v)},patch(p,v){return this.req("PATCH",p,v)},del(p){return this.req("DELETE",p)},
+ async query(p,f,v){try{return await this.req("GET",p,undefined,"?orderBy="+encodeURIComponent('"'+f+'"')+"&equalTo="+encodeURIComponent('"'+v+'"'))}
+  catch(e){const all=await this.get(p)||{};return Object.fromEntries(Object.entries(all).filter(([_,x])=>x&&x[f]===v))}} // fallback if the index rule is missing
+}:{
+ tree(){try{return JSON.parse(localStorage.getItem("cg_db")||"{}")}catch(e){return {}}},put(t){localStorage.setItem("cg_db",JSON.stringify(t))},
+ nav(t,p,mk){const ks=p.split("/");let o=t;for(let i=0;i<ks.length-1;i++){if(o[ks[i]]==null||typeof o[ks[i]]!=="object"){if(!mk)return[null,null];o[ks[i]]={}}o=o[ks[i]]}return[o,ks[ks.length-1]]},
+ async get(p){const[o,k]=this.nav(this.tree(),p,false);return o&&o[k]!==undefined?JSON.parse(JSON.stringify(o[k])):null},
+ async set(p,v){const t=this.tree(),[o,k]=this.nav(t,p,true);o[k]=JSON.parse(JSON.stringify(v));this.put(t);return v},
+ async patch(p,v){const t=this.tree(),[o,k]=this.nav(t,p,true);o[k]=Object.assign(o[k]&&typeof o[k]==="object"?o[k]:{},JSON.parse(JSON.stringify(v)));this.put(t);return v},
+ async del(p){const t=this.tree(),[o,k]=this.nav(t,p,false);if(o)delete o[k];this.put(t);return null},
+ async query(p,f,v){const n=await this.get(p)||{};return Object.fromEntries(Object.entries(n).filter(([_,x])=>x&&x[f]===v))}};
+const netErr=e=>{console.warn(e);const s=$("status");if(s)s.textContent="Couldn't reach the database - check your connection."};
+// The game code reads synchronously, so users and saves live in a cache (MEM) that is filled from the database and written back in the background.
+const MEM={users:{},usersSnap:{},saves:{}},DIRTY=new Set(),TIMERS={};
+function fixSave(s){if(!s||typeof s!=="object")return s; // the online database drops empty objects/arrays, so put them back
+ s.inv=s.inv||{};s.rad=s.rad||{};s.badges=s.badges||{};s.pk=s.pk||{};s.friends=Array.isArray(s.friends)?s.friends:Object.values(s.friends||{});
+ s.rc=Array.isArray(s.rc)?s.rc.slice():Object.values(s.rc||{});while(s.rc.length<7)s.rc.push(0);s.rc=s.rc.map(x=>x||0);s.xp=s.xp||0;s.opened=s.opened||0;s.trades=s.trades||0;return s}
+async function loadUsers(){const v=await DB.get("users")||{};MEM.users=v;MEM.usersSnap={};for(const k in v)MEM.usersSnap[k]=JSON.stringify(v[k])}
+async function loadSave(u){if(u===ACC.cur&&S)return S;const v=await DB.get("saves/"+u);return MEM.saves[u]=fixSave(v||fresh())} // someone without a save yet counts as a fresh one (not written back)
+function saveLater(u,now){DIRTY.add(u);clearTimeout(TIMERS[u]);const go=()=>{DIRTY.delete(u);DB.set("saves/"+u,MEM.saves[u]).catch(netErr)};if(now)go();else TIMERS[u]=setTimeout(go,500)}
+window.addEventListener("pagehide",()=>{[...DIRTY].forEach(u=>saveLater(u,true))});
+function syncUsers(v){MEM.users=v;for(const k in v){const j=JSON.stringify(v[k]);if(MEM.usersSnap[k]!==j){MEM.usersSnap[k]=j;DB.set("users/"+k,v[k]).catch(netErr)}}
+ for(const k in MEM.usersSnap)if(!(k in v)){delete MEM.usersSnap[k];DB.del("users/"+k).catch(netErr)}}
+const LS={ // users + saves -> database cache; everything else (the login session) -> this browser
+ get:(k,d)=>{let m;if(k==="cg_users")return MEM.users;if(m=k.match(/^cg_save_(.+)$/))return MEM.saves[m[1]]||d;try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+ set:(k,v)=>{let m;if(k==="cg_users"){syncUsers(v);return true}if(m=k.match(/^cg_save_(.+)$/)){MEM.saves[m[1]]=v;saveLater(m[1]);return true}try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const getUsers=()=>LS.get("cg_users",{}), putUsers=u=>LS.set("cg_users",u), newSalt=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
+async function hashPw(pw,salt){const s=salt+":"+pw;
+ if(window.crypto&&crypto.subtle){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){}}
+ let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
+ a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return"f"+(4294967296*(2097151&b)+(a>>>0)).toString(16)}
+const DB_has=u=>!!MEM.saves[u]&&(Object.keys(MEM.saves[u].inv||{}).length>0);
+async function seedAdmin(){const u=getUsers();
+ if(!u.admin){const salt=newSalt();u.admin={name:"admin",salt,hash:await hashPw("claude",salt),admin:true,created:Date.now()};putUsers(u)}
+  // "dummy" / password "dummy": test account that auto-accepts every friend request and trade, and owns plenty of everything (2 of each radioactive)
+  if(!u.dummy){const salt=newSalt();u.dummy={name:"dummy",salt,hash:await hashPw("dummy",salt),admin:false,created:Date.now()};putUsers(u)}
+  try{await loadSave("dummy")}catch(e){}
+ if(!DB_has("dummy")){const d=fresh();d.rad={};IT.forEach(i=>{d.inv[K(i)]=10;d.rad[K(i)]=2});LS.set("cg_save_dummy",d)}
+ else if(!u.admin.admin){u.admin.admin=true;putUsers(u)}}
+async function tryLogin(name,pw){const k=name.trim().toLowerCase(),u=await DB.get("users/"+k);if(u){MEM.users[k]=u;MEM.usersSnap[k]=JSON.stringify(u)}return u&&(await hashPw(pw,u.salt))===u.hash?u:null}
+function logout(){try{localStorage.removeItem("cg_session")}catch(e){}[...DIRTY].forEach(u=>saveLater(u,true));setTimeout(()=>location.reload(),150)}
+async function enter(k){LS.set("cg_session",k);ACC.cur=k;try{await loadSave(k)}catch(e){netErr(e)}const a=$("auth");a&&a.remove();init()}
+function showAuth(){
+ let mode="in";
+ const err=h("div",{className:"note",style:"color:#ff6b6b;min-height:1.3em;margin-top:8px"}),
+  un=h("input",{placeholder:"Username",autocomplete:"username",maxLength:20}),
+  pw=h("input",{type:"password",placeholder:"Password",autocomplete:"current-password"}),
+  pw2=h("input",{type:"password",placeholder:"Confirm password",autocomplete:"new-password",hidden:true}),
+  go=h("button",{type:"submit",style:"width:100%;margin-top:10px"},"Log in"),
+  tIn=h("button",{type:"button",className:"alt on",on:()=>set("in")},"Log in"),tUp=h("button",{type:"button",className:"alt",on:()=>set("up")},"Create account"),
+  set=m=>{mode=m;err.textContent="";pw2.hidden=m==="in";go.textContent=m==="in"?"Log in":"Create account";pw.autocomplete=m==="in"?"current-password":"new-password";
+   tIn.classList.toggle("on",m==="in");tUp.classList.toggle("on",m==="up")},
+  form=h("form",{onsubmit:async e=>{e.preventDefault();err.textContent="";go.disabled=true;
+   try{const name=un.value.trim(),k=name.toLowerCase();
+    if(mode==="in"){const u=await tryLogin(name,pw.value);if(!u){err.textContent="Wrong username or password.";return}enter(k);return}
+    if(!/^[A-Za-z0-9_-]{3,20}$/.test(name)){err.textContent="Username: 3-20 letters, numbers, _ or -.";return}
+    if(pw.value.length<4){err.textContent="Password must be at least 4 characters.";return}
+    if(pw.value!==pw2.value){err.textContent="Passwords don't match.";return}
+    await loadUsers();const us=getUsers();if(us[k]){err.textContent="That username is taken.";return}
+    const salt=newSalt();us[k]={name,salt,hash:await hashPw(pw.value,salt),admin:false,created:Date.now()}; // saved to the database just below
+   
+    try{await DB.set("users/"+k,us[k]);MEM.usersSnap[k]=JSON.stringify(us[k])}catch(e){err.textContent="Couldn't save the account (database unreachable).";return}enter(k)}
+   finally{go.disabled=false}}},un,pw,pw2,err,go);
+ document.body.append(h("div",{id:"auth"},h("div",{className:"card"},h("h1",{style:"text-align:center;margin-bottom:12px"},"⚗️ Chem Gacha"),
+  h("div",{className:"row",style:"justify-content:center"},tIn,tUp),form,h("div",{className:"note",style:"text-align:center;margin-top:10px"},ONLINE?"🌐 Online – shared database":"💾 Local mode – this browser only"))));un.focus()}
+
+// ===== ADMIN =====
+function adminPanel(){
+ const msg=h("div",{className:"note",style:"min-height:1.3em;margin:8px 0"}),
+  act=(label,fn)=>h("button",{className:"alt",style:"width:100%;text-align:left;margin-top:6px",on:async()=>{fn();renderAll();await persist();msg.textContent="Done: "+label}},label),
+  list=h("div"),
+  draw=()=>{list.textContent="";const us=getUsers();Object.keys(us).forEach(k=>{const u=us[k],r=h("div",{className:"adm-row"},h("span",{},u.name+(u.admin?" (admin)":"")));
+   const bt=h("span",{className:"row"},h("button",{className:"alt",style:"padding:3px 8px",on:async()=>{const p=prompt("New password for "+u.name+":");if(!p||p.length<4){msg.textContent=p==null?"":"Password must be at least 4 characters.";return}
+     const us2=getUsers();us2[k].salt=newSalt();us2[k].hash=await hashPw(p,us2[k].salt);putUsers(us2);msg.textContent="Password changed for "+u.name}},"Reset pw"));
+   if(!u.admin)bt.append(h("button",{className:"alt",style:"padding:3px 8px",on:()=>{if(!confirm("Delete "+u.name+" and their save?"))return;const us2=getUsers();delete us2[k];putUsers(us2);delete MEM.saves[k];DB.del("saves/"+k).catch(netErr);draw()}},"Delete"));
+   r.append(bt);list.append(r)})};
+ draw();loadUsers().then(draw).catch(netErr);
+ modal(h("h2",{style:"margin-top:0"},"🔧 Admin tools"),
+  act("Refill flasks",()=>{S.flasks=MAX;S.t=Date.now()}),act("+5 extra flasks",()=>{S.extra=(S.extra||0)+5}),act("+500 XP",()=>{S.xp+=500}),
+  act("Give 1× of every card",()=>{IT.forEach(i=>{S.inv[K(i)]=(S.inv[K(i)]||0)+1})}),
+  act("Unlock all badges",()=>{BADGES.forEach(f=>{(f.t||[0]).forEach((_,k)=>{if(!S.badges[bk(f,k)])S.badges[bk(f,k)]=Date.now()})})}),
+  act("Reset my progress",()=>{if(confirm("Wipe your own save?"))S=fresh()}),msg,h("h2",{},"Accounts"),list)}
+
+// ===== BADGE ART =====
+const TC=["#8fa297","#4cd07a","#5b9bff","#b57bff","#ffb02e"];
+const mixc=(a,b,t)=>{const p=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),A=p(a),B=p(b);return"#"+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,"0")).join("")};
+function badgeDefs(){let s='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>';
+ TC.forEach((c,k)=>{s+='<linearGradient id="bm-t'+k+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+mixc(c,"#ffffff",.5)+'"/><stop offset=".5" stop-color="'+c+'"/><stop offset="1" stop-color="'+mixc(c,"#000000",.5)+'"/></linearGradient>'});
+ s+='<linearGradient id="bm-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262638"/><stop offset="1" stop-color="#10101a"/></linearGradient><linearGradient id="bm-shine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg>';
+ document.body.insertAdjacentHTML("afterbegin",s)}
+function badgeSVG(k,size,icon,locked){const D="M32 2.5 61.5 32 32 61.5 2.5 32z",T='transform="translate(32 32) scale(0.8) translate(-32 -32)"';
+ return'<svg class="badge-svg'+(locked?" locked":"")+'" width="'+size+'" height="'+size+'" viewBox="0 0 64 64" aria-hidden="true"><path d="'+D+'" fill="url(#bm-t'+k+')"/><path d="'+D+'" fill="url(#bm-face)" '+T+'/>'
+ +'<g transform="translate(32 32) scale(1.14) translate(-32 -31)"><path d="M45.5 33.5c.4 2.3 1 3 3.3 3.4-2.3.4-2.9 1.1-3.3 3.4-.4-2.3-1-3-3.3-3.4 2.3-.4 2.9-1.1 3.3-3.4z" fill="url(#bm-t'+k+')"/>'
+ +'<path d="M18.5 33.5c.3 1.6.7 2.1 2.3 2.4-1.6.3-2 .8-2.3 2.4-.3-1.6-.7-2.1-2.3-2.4 1.6-.3 2-.8 2.3-2.4z" fill="url(#bm-t'+k+')" opacity="0.7"/></g>'
+ +'<text x="32" y="39" text-anchor="middle" font-size="19">'+icon+'</text><path d="'+D+'" fill="url(#bm-shine)" '+T+'/></svg>'}
+
+async function boot(){badgeDefs();BADGES.splice(BADGES.findIndex(f=>f.n==="Chemist")+1,0,...Object.keys(PACKS).map(k=>({id:"pk_"+k,g:"Methods",n:PACKS[k].n+" Expert",i:PACKS[k].ic,t:[5,25,100,300,1000],v:()=>((S&&S.pk)||{})[k]||0,d:n=>"Run "+n+" "+PACKS[k].n+" experiments"})));try{await loadUsers();await seedAdmin()}catch(e){document.body.append(h("div",{className:"card",style:"margin:40px auto;max-width:440px"},h("h2",{},"Can't reach the database"),h("p",{className:"note"},"Check dbUrl in config.js and your internet connection. ("+e.message+")")));return}
+ const s=LS.get("cg_session",null);
+ if(s&&getUsers()[s]){ACC.cur=s;try{await loadSave(s)}catch(e){netErr(e)}init()}else showAuth()}
+boot();
+</script>
+</body>
+</html>
